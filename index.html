@@ -954,9 +954,11 @@
             setLang(currentLang === 'de' ? 'pl' : 'de');
         }
 
-        // Automatyczne przełączenie języka z adresu URL (np. ?lang=pl)
+        // Automatyczne przełączenie języka (priorytet: parametr URL ?lang=pl, następnie język przeglądarki)
         const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('lang') === 'pl') {
+        const browserLang = (navigator.language || '').toLowerCase();
+
+        if (urlParams.get('lang') === 'pl' || (!urlParams.get('lang') && browserLang.startsWith('pl'))) {
             setLang('pl');
         }
 
