@@ -500,43 +500,41 @@
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
             nav ul {
                 display: none;
             }
             .mobile-lang {
                 display: inline-block;
+                padding: 4px 10px;
             }
             .logo {
-                gap: 8px;
+                gap: 7px;
             }
             .logo svg {
-                width: 32px;
-                height: 32px;
+                width: 30px;
+                height: 30px;
             }
             .logo .d-name {
-                font-size: 1rem;
+                font-size: 0.92rem;
             }
             .logo .d-eng {
-                font-size: 0.58rem;
-                letter-spacing: 0.1em;
+                font-size: 0.52rem;
+                letter-spacing: 0.08em;
             }
             .logo .divider {
-                height: 22px;
-                margin: 0 2px;
+                height: 20px;
+                margin: 0 1px;
             }
             .logo .right-person {
-                font-size: 0.78rem;
+                font-size: 0.74rem;
+                white-space: nowrap;
             }
             .contact-panel {
                 grid-template-columns: 1fr;
                 padding: 32px 24px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .logo .divider,
-            .logo .right-person {
-                display: none;
             }
         }
     </style>
