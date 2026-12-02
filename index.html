@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DACH-PL Engineering | System- & Test-Engineering | Technologietransfer</title>
-    <meta name="description" content="Unabhängiges Ingenieurbüro für System- & Test-Engineering, technische Lieferantenevaluierung und Industrialisierung DACH–Polen. Standort Leinfelden-Echterdingen.">
+    <meta name="description" content="Unabhängiges Ingenieurbüro für Elektronik-, System- & Test-Engineering, technische Lieferantenevaluierung und Industrialisierung DACH–Polen. Standort Leinfelden-Echterdingen.">
     <style>
         :root {
             --bg-primary: #ffffff;
@@ -100,12 +100,19 @@
         .lang-switch {
             font-family: var(--font-mono);
             font-size: 0.8rem;
+            font-weight: 700;
             border: 1px solid var(--border);
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 4px;
-            color: var(--text-muted);
+            color: var(--bg-dark);
             cursor: pointer;
             background: var(--bg-secondary);
+            transition: all 0.2s;
+        }
+
+        .lang-switch:hover {
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         /* Hero Section */
@@ -450,9 +457,26 @@
             font-size: 0.95rem;
         }
 
+        .legal-pl-note {
+            display: none;
+            background: rgba(2, 132, 199, 0.15);
+            border-left: 3px solid #38bdf8;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            color: #bae6fd;
+        }
+
+        .mobile-lang {
+            display: none;
+        }
+
         @media (max-width: 768px) {
             nav ul {
                 display: none;
+            }
+            .mobile-lang {
+                display: inline-block;
             }
             .contact-panel {
                 grid-template-columns: 1fr;
@@ -468,24 +492,25 @@
             <a href="#" class="logo">DACH-PL <span>ENGINEERING</span></a>
             <nav>
                 <ul>
-                    <li><a href="#leistungen">Leistungen</a></li>
-                    <li><a href="#profil">Kompetenzprofil</a></li>
-                    <li><a href="#methodik">Methodik</a></li>
-                    <li><a href="#kontakt">Kontakt</a></li>
-                    <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">DE / PL</button></li>
+                    <li><a href="#leistungen" data-i18n="nav_services">Leistungen</a></li>
+                    <li><a href="#profil" data-i18n="nav_profile">Kompetenzprofil</a></li>
+                    <li><a href="#methodik" data-i18n="nav_method">Methodik</a></li>
+                    <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+                    <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">PL</button></li>
                 </ul>
             </nav>
+            <button class="lang-switch mobile-lang" onclick="toggleLang()" id="langBtnMobile">PL</button>
         </div>
     </header>
 
     <section class="hero">
         <div class="container">
-            <span class="hero-tag">Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen</span>
-            <h1 id="heroTitle">Ingenieurexpertise für den Technologietransfer DACH–Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
-            <p id="heroDesc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen beiderseits der Grenze – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung in Deutschland und Polen.</p>
+            <span class="hero-tag" data-i18n="hero_tag">Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen</span>
+            <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH–Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
+            <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen beiderseits der Grenze – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung in Deutschland und Polen.</p>
             <div class="cta-group">
-                <a href="#kontakt" class="btn btn-primary">Projektanfrage stellen</a>
-                <a href="#leistungen" class="btn btn-outline">Leistungsspektrum ansehen</a>
+                <a href="#kontakt" class="btn btn-primary" data-i18n="hero_cta1">Projektanfrage stellen</a>
+                <a href="#leistungen" class="btn btn-outline" data-i18n="hero_cta2">Leistungsspektrum ansehen</a>
             </div>
         </div>
     </section>
@@ -493,44 +518,44 @@
     <section id="leistungen">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Ingenieurleistungen</span>
-                <h2>Elektronik-Expertise entlang des gesamten Produktlebenszyklus</h2>
+                <span class="section-label" data-i18n="srv_label">Ingenieurleistungen</span>
+                <h2 data-i18n="srv_title">Elektronik-Expertise entlang des gesamten V-Modells</h2>
             </div>
 
             <div class="grid-3">
                 <div class="card">
                     <span class="card-num">01 // R&D & TESTING</span>
-                    <h3>System- & Test-Engineering</h3>
-                    <p>Durchgängige Ingenieurunterstützung entlang des V-Modells – von der System- und Elektronikentwicklung bis zur Serienabsicherung.</p>
+                    <h3 data-i18n="c1_title">System- & Test-Engineering</h3>
+                    <p data-i18n="c1_desc">Durchgängige Ingenieurunterstützung entlang des V-Modells – von der System- und Elektronikentwicklung bis zur Serienabsicherung.</p>
                     <ul>
-                        <li>Elektronikentwicklung & Systemintegration (linke & rechte V-Modell-Seite)</li>
-                        <li>Testkonzepte & End-of-Line (EoL) Prüfstandskonzeption</li>
-                        <li>HIL / SIL Integration & Systemvalidierung</li>
-                        <li>Root-Cause-Analyse auf Komponentenebene</li>
+                        <li data-i18n="c1_l1">Elektronikentwicklung & Systemintegration (linke & rechte V-Modell-Seite)</li>
+                        <li data-i18n="c1_l2">Testkonzepte & End-of-Line (EoL) Prüfstandskonzeption</li>
+                        <li data-i18n="c1_l3">HIL / SIL Integration & Systemvalidierung</li>
+                        <li data-i18n="c1_l4">Root-Cause-Analyse auf Komponentenebene</li>
                     </ul>
                 </div>
 
                 <div class="card">
                     <span class="card-num">02 // EMS & FERTIGUNGS-AUDIT</span>
-                    <h3>Technische Lieferantenevaluierung</h3>
-                    <p>Objektive ingenieurtechnische Bewertung potenzieller Elektronik- und EMS-Fertigungspartner in Polen und der DACH-Region vor Auftragsvergabe oder Kooperation.</p>
+                    <h3 data-i18n="c2_title">Technische Lieferantenevaluierung</h3>
+                    <p data-i18n="c2_desc">Objektive ingenieurtechnische Bewertung potenzieller Elektronik- und EMS-Fertigungspartner in Polen und der DACH-Region vor Auftragsvergabe oder Kooperation.</p>
                     <ul>
-                        <li>Analyse der Fertigungs- & Prüftiefe (SMT, THT, AOI, ICT, FCT)</li>
-                        <li>Bewertung des Maschinenparks, der ESD-Konformität & Prozessreife</li>
-                        <li>Technische Machbarkeitsprüfung (DfM / DfT) für Elektronikbaugruppen</li>
-                        <li>Unabhängige technische Entscheidungsberichte für Industrieunternehmen</li>
+                        <li data-i18n="c2_l1">Analyse der Fertigungs- & Prüftiefe (SMT, THT, AOI, ICT, FCT)</li>
+                        <li data-i18n="c2_l2">Bewertung des Maschinenparks, der ESD-Konformität & Prozessreife</li>
+                        <li data-i18n="c2_l3">Technische Machbarkeitsprüfung (DfM / DfT) für Elektronikbaugruppen</li>
+                        <li data-i18n="c2_l4">Unabhängige technische Entscheidungsberichte für Industrieunternehmen</li>
                     </ul>
                 </div>
 
                 <div class="card">
                     <span class="card-num">03 // INDUSTRIALIZATION & TRANSFER</span>
-                    <h3>Industrialisierung & Technologietransfer</h3>
-                    <p>Strukturierte Begleitung von Serienanläufen (SOP) und Verlagerungsprojekten für Elektronik- und Antriebsbaugruppen – in beide Richtungen zwischen der DACH-Region und Polen.</p>
+                    <h3 data-i18n="c3_title">Industrialisierung & Technologietransfer</h3>
+                    <p data-i18n="c3_desc">Strukturierte Begleitung von Serienanläufen (SOP) und Verlagerungsprojekten für Elektronik- und Antriebsbaugruppen – in beide Richtungen zwischen der DACH-Region und Polen.</p>
                     <ul>
-                        <li>Prozessaudits & Qualitätsbegleitung vor Ort beim EMS-Partner</li>
-                        <li>Elektronik-FMEA (DFMEA / PFMEA) & 8D-Problemlösung</li>
-                        <li>Inbetriebnahme & Abnahme von EoL-Prüfmitteln beim Lieferanten</li>
-                        <li>Direkte technische Schnittstelle R&D ↔ Fertigung (DE / PL)</li>
+                        <li data-i18n="c3_l1">Prozessaudits & Qualitätsbegleitung vor Ort beim EMS-Partner</li>
+                        <li data-i18n="c3_l2">Elektronik-FMEA (DFMEA / PFMEA) & 8D-Problemlösung</li>
+                        <li data-i18n="c3_l3">Inbetriebnahme & Abnahme von EoL-Prüfmitteln beim Lieferanten</li>
+                        <li data-i18n="c3_l4">Direkte technische Schnittstelle R&D ↔ Fertigung (DE / PL)</li>
                     </ul>
                 </div>
             </div>
@@ -540,26 +565,26 @@
     <section id="profil" class="section-alt">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Kompetenzprofil</span>
-                <h2>Warum DACH-PL Engineering?</h2>
+                <span class="section-label" data-i18n="prof_label">Kompetenzprofil</span>
+                <h2 data-i18n="prof_title">Warum DACH-PL Engineering?</h2>
             </div>
 
             <div class="facts-grid">
                 <div class="fact-box">
-                    <strong>über 20 Jahre R&D-Erfahrung</strong>
-                    <span>Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
+                    <strong data-i18n="f1_title">Über 20 Jahre R&D-Erfahrung</strong>
+                    <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
                 </div>
                 <div class="fact-box">
-                    <strong>Zweisprachig auf Ingenieurniveau</strong>
-                    <span>Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
+                    <strong data-i18n="f2_title">Zweisprachig auf Ingenieurniveau</strong>
+                    <span data-i18n="f2_desc">Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
                 </div>
                 <div class="fact-box">
-                    <strong>Praxiserprobte Transfer-Erfahrung</strong>
-                    <span>Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen</span>
+                    <strong data-i18n="f3_title">Praxiserprobte Transfer-Erfahrung</strong>
+                    <span data-i18n="f3_desc">Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.</span>
                 </div>
                 <div class="fact-box">
-                    <strong>100 % Ingenieur-Unabhängigkeit</strong>
-                    <span>Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
+                    <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
+                    <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
                 </div>
             </div>
         </div>
@@ -568,25 +593,25 @@
     <section id="methodik">
         <div class="container">
             <div class="section-header">
-                <span class="section-label">Arbeitsweise</span>
-                <h2>Strukturierte Projektabwicklung in drei Phasen</h2>
+                <span class="section-label" data-i18n="meth_label">Arbeitsweise</span>
+                <h2 data-i18n="meth_title">Strukturierte Projektabwicklung in drei Phasen</h2>
             </div>
 
             <div class="steps">
                 <div class="step">
-                    <span class="step-badge">PHASE 01</span>
-                    <h4>Technische Anforderungsanalyse</h4>
-                    <p>Klärung der Lastenhefte, Prüfspezifikationen, Qualitätsanforderungen und technologischen Rahmenbedingungen mit Ihrem Engineering-Team.</p>
+                    <span class="step-badge" data-i18n="s1_badge">PHASE 01</span>
+                    <h4 data-i18n="s1_title">Technische Anforderungsanalyse</h4>
+                    <p data-i18n="s1_desc">Klärung der Lastenhefte, Prüfspezifikationen, Qualitätsanforderungen und technologischen Rahmenbedingungen mit Ihrem Engineering-Team.</p>
                 </div>
                 <div class="step">
-                    <span class="step-badge">PHASE 02</span>
-                    <h4>Evaluierung & Konzeptentwicklung</h4>
-                    <p>Vor-Ort-Begehung der Fertigungslinien in Polen und der DACH-Region bzw. Ausarbeitung belastbarer Test- und Industrialisierungskonzepte</p>
+                    <span class="step-badge" data-i18n="s2_badge">PHASE 02</span>
+                    <h4 data-i18n="s2_title">Evaluierung & Konzeptentwicklung</h4>
+                    <p data-i18n="s2_desc">Vor-Ort-Begehung der Fertigungslinien in Polen und der DACH-Region bzw. Ausarbeitung belastbarer Test- und Industrialisierungskonzepte.</p>
                 </div>
                 <div class="step">
-                    <span class="step-badge">PHASE 03</span>
-                    <h4>Umsetzung & Serienbegleitung</h4>
-                    <p>Begleitung von Musterphasen, Prüfstands-Abnahmen, Prozessoptimierungen und nachhaltige Stabilisierung bis zum sicheren Serienanlauf (SOP).</p>
+                    <span class="step-badge" data-i18n="s3_badge">PHASE 03</span>
+                    <h4 data-i18n="s3_title">Umsetzung & Serienbegleitung</h4>
+                    <p data-i18n="s3_desc">Begleitung von Musterphasen, Prüfstands-Abnahmen, Prozessoptimierungen und nachhaltige Stabilisierung bis zum sicheren Serienanlauf (SOP).</p>
                 </div>
             </div>
         </div>
@@ -596,26 +621,26 @@
         <div class="container">
             <div class="contact-panel">
                 <div>
-                    <h2>Projektgespräch vereinbaren</h2>
-                    <p>Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.</p>
-                    <a href="mailto:j.wiszniewski@dach-pl.de?subject=Projektanfrage%20DACH-PL%20Engineering" class="btn btn-primary">Direkt per E-Mail anfragen</a>
+                    <h2 data-i18n="cnt_title">Projektgespräch vereinbaren</h2>
+                    <p data-i18n="cnt_desc">Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.</p>
+                    <a href="mailto:j.wiszniewski@dach-pl.de?subject=Projektanfrage%20DACH-PL%20Engineering" class="btn btn-primary" data-i18n="cnt_btn">Direkt per E-Mail anfragen</a>
                 </div>
                 <div class="contact-details">
                     <div>
-                        <strong>Ansprechpartner</strong>
+                        <strong data-i18n="cnt_lbl_person">Ansprechpartner</strong>
                         Mgr inż. Jacek Wiszniewski
                     </div>
                     <div>
-                        <strong>Standort</strong>
-                        Leinfelden-Echterdingen (Region Stuttgart)
+                        <strong data-i18n="cnt_lbl_loc">Standort</strong>
+                        <span data-i18n="cnt_val_loc">Leinfelden-Echterdingen (Region Stuttgart)</span>
                     </div>
                     <div>
                         <strong>E-Mail</strong>
                         <a href="mailto:j.wiszniewski@dach-pl.de">j.wiszniewski@dach-pl.de</a>
                     </div>
                     <div>
-                        <strong>Projektverfügbarkeit</strong>
-                        Ab Januar 2027 (DACH & Polen vor Ort / Remote)
+                        <strong data-i18n="cnt_lbl_avail">Projektverfügbarkeit</strong>
+                        <span data-i18n="cnt_val_avail">Ab Januar 2027 (DACH & Polen vor Ort / Remote)</span>
                     </div>
                 </div>
             </div>
@@ -625,15 +650,16 @@
     <footer>
         <div class="container">
             <div class="footer-top">
-                <div>© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.</div>
+                <div data-i18n="footer_copy">© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.</div>
                 <div class="legal-links">
                     <button onclick="toggleLegal('impressum')">Impressum</button>
-                    <button onclick="toggleLegal('datenschutz')">Datenschutzerklärung</button>
+                    <button onclick="toggleLegal('datenschutz')" data-i18n="footer_privacy">Datenschutzerklärung</button>
                 </div>
             </div>
 
             <!-- IMPRESSUM -->
             <div id="impressum" class="legal-box">
+                <div class="legal-pl-note">Informacja prawna (Impressum) zgodnie z niemieckim prawem (§ 5 DDG) dla biura inżynierskiego zarejestrowanego w Niemczech:</div>
                 <h3>Impressum (Angaben gemäß § 5 DDG)</h3>
                 <p><strong>DACH-PL Engineering</strong><br>
                 Jacek Wiszniewski – Beratender Ingenieur / Freiberufler (§ 18 EStG)<br>
@@ -658,6 +684,7 @@
 
             <!-- DATENSCHUTZ -->
             <div id="datenschutz" class="legal-box">
+                <div class="legal-pl-note">Polityka prywatności (RODO / DSGVO) – obowiązująca wersja prawna w języku niemieckim:</div>
                 <h3>Datenschutzerklärung (DSGVO)</h3>
                 <h4>1. Datenschutz auf einen Blick</h4>
                 <p>Diese Website dient ausschließlich der Information über das Ingenieurbüro DACH-PL Engineering. Es werden keine Tracking-Cookies, keine Analyse-Tools (wie Google Analytics) und keine externen Schriftarten-Server eingesetzt.</p>
@@ -679,6 +706,155 @@
     </footer>
 
     <script>
+        const translations = {
+            de: {
+                nav_services: "Leistungen",
+                nav_profile: "Kompetenzprofil",
+                nav_method: "Methodik",
+                nav_contact: "Kontakt",
+                hero_tag: "Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen",
+                hero_title: "Ingenieurexpertise für den Technologietransfer DACH–Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.",
+                hero_desc: "Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen beiderseits der Grenze – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung in Deutschland und Polen.",
+                hero_cta1: "Projektanfrage stellen",
+                hero_cta2: "Leistungsspektrum ansehen",
+                srv_label: "Ingenieurleistungen",
+                srv_title: "Elektronik-Expertise entlang des gesamten V-Modells",
+                c1_title: "System- & Test-Engineering",
+                c1_desc: "Durchgängige Ingenieurunterstützung entlang des V-Modells – von der System- und Elektronikentwicklung bis zur Serienabsicherung.",
+                c1_l1: "Elektronikentwicklung & Systemintegration (linke & rechte V-Modell-Seite)",
+                c1_l2: "Testkonzepte & End-of-Line (EoL) Prüfstandskonzeption",
+                c1_l3: "HIL / SIL Integration & Systemvalidierung",
+                c1_l4: "Root-Cause-Analyse auf Komponentenebene",
+                c2_title: "Technische Lieferantenevaluierung",
+                c2_desc: "Objektive ingenieurtechnische Bewertung potenzieller Elektronik- und EMS-Fertigungspartner in Polen und der DACH-Region vor Auftragsvergabe oder Kooperation.",
+                c2_l1: "Analyse der Fertigungs- & Prüftiefe (SMT, THT, AOI, ICT, FCT)",
+                c2_l2: "Bewertung des Maschinenparks, der ESD-Konformität & Prozessreife",
+                c2_l3: "Technische Machbarkeitsprüfung (DfM / DfT) für Elektronikbaugruppen",
+                c2_l4: "Unabhängige technische Entscheidungsberichte für Industrieunternehmen",
+                c3_title: "Industrialisierung & Technologietransfer",
+                c3_desc: "Strukturierte Begleitung von Serienanläufen (SOP) und Verlagerungsprojekten für Elektronik- und Antriebsbaugruppen – in beide Richtungen zwischen der DACH-Region und Polen.",
+                c3_l1: "Prozessaudits & Qualitätsbegleitung vor Ort beim EMS-Partner",
+                c3_l2: "Elektronik-FMEA (DFMEA / PFMEA) & 8D-Problemlösung",
+                c3_l3: "Inbetriebnahme & Abnahme von EoL-Prüfmitteln beim Lieferanten",
+                c3_l4: "Direkte technische Schnittstelle R&D ↔ Fertigung (DE / PL)",
+                prof_label: "Kompetenzprofil",
+                prof_title: "Warum DACH-PL Engineering?",
+                f1_title: "Über 20 Jahre R&D-Erfahrung",
+                f1_desc: "Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.",
+                f2_title: "Zweisprachig auf Ingenieurniveau",
+                f2_desc: "Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.",
+                f3_title: "Praxiserprobte Transfer-Erfahrung",
+                f3_desc: "Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.",
+                f4_title: "100 % Ingenieur-Unabhängigkeit",
+                f4_desc: "Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.",
+                meth_label: "Arbeitsweise",
+                meth_title: "Strukturierte Projektabwicklung in drei Phasen",
+                s1_badge: "PHASE 01",
+                s1_title: "Technische Anforderungsanalyse",
+                s1_desc: "Klärung der Lastenhefte, Prüfspezifikationen, Qualitätsanforderungen und technologischen Rahmenbedingungen mit Ihrem Engineering-Team.",
+                s2_badge: "PHASE 02",
+                s2_title: "Evaluierung & Konzeptentwicklung",
+                s2_desc: "Vor-Ort-Begehung der Fertigungslinien in Polen und der DACH-Region bzw. Ausarbeitung belastbarer Test- und Industrialisierungskonzepte.",
+                s3_badge: "PHASE 03",
+                s3_title: "Umsetzung & Serienbegleitung",
+                s3_desc: "Begleitung von Musterphasen, Prüfstands-Abnahmen, Prozessoptimierungen und nachhaltige Stabilisierung bis zum sicheren Serienanlauf (SOP).",
+                cnt_title: "Projektgespräch vereinbaren",
+                cnt_desc: "Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.",
+                cnt_btn: "Direkt per E-Mail anfragen",
+                cnt_lbl_person: "Ansprechpartner",
+                cnt_lbl_loc: "Standort",
+                cnt_val_loc: "Leinfelden-Echterdingen (Region Stuttgart)",
+                cnt_lbl_avail: "Projektverfügbarkeit",
+                cnt_val_avail: "Ab Januar 2027 (DACH & Polen vor Ort / Remote)",
+                footer_copy: "© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.",
+                footer_privacy: "Datenschutzerklärung"
+            },
+            pl: {
+                nav_services: "Zakres usług",
+                nav_profile: "Profil kompetencji",
+                nav_method: "Metodyka",
+                nav_contact: "Kontakt",
+                hero_tag: "Biuro Inżynierskie System- & Test-Engineering | Industrializacja DACH–Polska",
+                hero_title: "Ekspertyza inżynierska dla transferu technologii DACH–Polska: Od rozwoju elektroniki po industrializację produkcji seryjnej.",
+                hero_desc: "Niezależne doradztwo inżynieryjne z regionu Stuttgartu z ponad 20-letnim doświadczeniem w rozwoju produkcji seryjnej i technice testowej. Wspieram przedsiębiorstwa przemysłowe po obu stronach granicy – od rozwoju elektroniki i systemów, przez koncepcje testowe, aż po skuteczną industrializację oraz kwalifikację dostawców w Niemczech i w Polsce.",
+                hero_cta1: "Zapytaj o projekt",
+                hero_cta2: "Zobacz zakres usług",
+                srv_label: "Usługi inżynierskie",
+                srv_title: "Ekspertyza elektroniczna wzdłuż całego modelu V",
+                c1_title: "System- & Test-Engineering",
+                c1_desc: "Kompleksowe wsparcie inżynieryjne wzdłuż modelu V – od rozwoju systemów i elektroniki po zabezpieczenie jakościowe produkcji seryjnej.",
+                c1_l1: "Rozwój elektroniki i integracja systemowa (lewa i prawa strona modelu V)",
+                c1_l2: "Koncepcje testowe oraz projektowanie stanowisk End-of-Line (EoL)",
+                c1_l3: "Integracja HIL / SIL oraz walidacja systemowa",
+                c1_l4: "Analiza przyczyn źródłowych (Root-Cause) na poziomie komponentów",
+                c2_title: "Techniczna ocena dostawców (EMS)",
+                c2_desc: "Obiektywna ocena inżynieryjna potencjalnych partnerów produkcji elektroniki i EMS w Polsce oraz w regionie DACH przed zleceniem produkcji lub podjęciem współpracy.",
+                c2_l1: "Analiza głębi produkcyjnej i testowej (SMT, THT, AOI, ICT, FCT)",
+                c2_l2: "Ocena parku maszynowego, zgodności ESD oraz dojrzałości procesowej",
+                c2_l3: "Weryfikacja technologiczności (DfM / DfT) dla pakietów elektronicznych",
+                c2_l4: "Niezależne raporty techniczne wspierające decyzje zarządcze",
+                c3_title: "Industrializacja i transfer technologii",
+                c3_desc: "Ustrukturyzowane prowadzenie uruchomień seryjnych (SOP) oraz projektów transferowych dla podzespołów elektronicznych i napędowych – w obu kierunkach między regionem DACH a Polską.",
+                c3_l1: "Audyty procesowe i nadzór jakościowy na miejscu u partnera EMS",
+                c3_l2: "FMEA elektroniki (DFMEA / PFMEA) oraz rozwiązywanie problemów metodą 8D",
+                c3_l3: "Uruchomienie i odbiór techniczny testerów EoL u dostawcy",
+                c3_l4: "Bezpośredni interfejs techniczny R&D ↔ Produkcja (DE / PL)",
+                prof_label: "Profil kompetencji",
+                prof_title: "Dlaczego DACH-PL Engineering?",
+                f1_title: "Ponad 20 lat doświadczenia w R&D",
+                f1_desc: "Wieloletnia praktyka rozwojowa w wielkoseryjnej produkcji elektroniki i elektronarzędzi w regionie Stuttgartu.",
+                f2_title: "Dwujęzyczność na poziomie inżynierskim",
+                f2_desc: "Język polski jako ojczysty oraz biegły niemiecki techniczny (C2) eliminują bariery i straty na styku R&D–produkcja.",
+                f3_title: "Sprawdzona praktyka transferowa",
+                f3_desc: "Udokumentowane doświadczenie projektowe w industrializacji produkcji elektroniki i układów napędowych między Niemcami a Polską.",
+                f4_title: "100 % niezależności inżynierskiej",
+                f4_desc: "Czyste doradztwo inżynieryjne w ramach wolnego zawodu (§ 18 EStG) – obiektywne, neutralne i ukierunkowane wyłącznie na cele techniczne.",
+                meth_label: "Metodyka pracy",
+                meth_title: "Ustrukturyzowana realizacja projektów w trzech fazach",
+                s1_badge: "FAZA 01",
+                s1_title: "Techniczna analiza wymagań",
+                s1_desc: "Uzgodnienie specyfikacji wymagań, kryteriów testowych, wymogów jakościowych oraz ram technologicznych z Państwa zespołem inżynieryjnym.",
+                s2_badge: "FAZA 02",
+                s2_title: "Ewaluacja i koncepcja wdrożenia",
+                s2_desc: "Wizja lokalna linii produkcyjnych w Polsce i regionie DACH oraz opracowanie niezawodnych koncepcji testowych i industrializacyjnych.",
+                s3_badge: "FAZA 03",
+                s3_title: "Wdrożenie i wsparcie uruchomienia serii",
+                s3_desc: "Nadzór nad partiami prototypowymi, odbiory stanowisk testowych, optymalizacja procesów oraz stabilizacja aż do bezpiecznego startu produkcji seryjnej (SOP).",
+                cnt_title: "Umów rozmowę projektową",
+                cnt_desc: "Planują Państwo projekt systemu testowego, industrializację elektroniki lub techniczną ocenę dostawcy w Polsce bądź w regionie DACH? Zapraszam do merytorycznej rozmowy.",
+                cnt_btn: "Wyślij zapytanie e-mail",
+                cnt_lbl_person: "Osoba kontaktowa",
+                cnt_lbl_loc: "Lokalizacja",
+                cnt_val_loc: "Leinfelden-Echterdingen (Region Stuttgartu, Niemcy)",
+                cnt_lbl_avail: "Dostępność projektowa",
+                cnt_val_avail: "Od stycznia 2027 (DACH i Polska – na miejscu / zdalnie)",
+                footer_copy: "© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Wszelkie prawa zastrzeżone.",
+                footer_privacy: "Polityka prywatności (DSGVO)"
+            }
+        };
+
+        let currentLang = 'de';
+
+        function toggleLang() {
+            currentLang = currentLang === 'de' ? 'pl' : 'de';
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            const btnText = currentLang === 'de' ? 'PL' : 'DE';
+            document.getElementById('langBtn').textContent = btnText;
+            document.getElementById('langBtnMobile').textContent = btnText;
+
+            document.querySelectorAll('.legal-pl-note').forEach(note => {
+                note.style.display = currentLang === 'pl' ? 'block' : 'none';
+            });
+        }
+
         function toggleLegal(id) {
             const target = document.getElementById(id);
             const otherId = id === 'impressum' ? 'datenschutz' : 'impressum';
@@ -687,10 +863,6 @@
             if (target.classList.contains('active')) {
                 target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-        }
-
-        function toggleLang() {
-            alert("Zweisprachige DE/PL-Umschaltung wird im nächsten Schritt vollständig hinterlegt (aktuell: Deutsch als Hauptversion).");
         }
     </script>
 </body>
