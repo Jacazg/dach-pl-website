@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DACH-PL Engineering | System- & Test-Engineering | Technologietransfer</title>
+    <meta name="description" content="Unabhängiges Ingenieurbüro für System- & Test-Engineering, technische Lieferantenevaluierung und Industrialisierung DACH–Polen. Standort Leinfelden-Echterdingen.">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --text-light: #f1f5f9;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --border: #e2e8f0;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            color: var(--bg-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--accent);
+            background: #e0f2fe;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .lang-switch {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: var(--bg-secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-light);
+            padding: 96px 0 88px;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .hero-tag {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #38bdf8;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            max-width: 840px;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            border: 1px solid #475569;
+            color: #f8fafc;
+        }
+
+        .btn-outline:hover {
+            border-color: #94a3b8;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-alt {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            letter-spacing: -0.01em;
+        }
+
+        /* Cards Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+        }
+
+        .card-num {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--bg-dark);
+            margin-bottom: 14px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .card ul {
+            list-style: none;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .card li {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            padding: 4px 0 4px 18px;
+            position: relative;
+        }
+
+        .card li::before {
+            content: "▪";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Profile / Facts */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .fact-box {
+            padding: 24px;
+            background: var(--bg-primary);
+            border-left: 3px solid var(--accent);
+            border-top: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .fact-box strong {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--bg-dark);
+            margin-bottom: 6px;
+        }
+
+        .fact-box span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Process Steps */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .step {
+            padding: 24px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: var(--bg-dark);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .step h4 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--bg-dark);
+        }
+
+        .step p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* Contact Box */
+        .contact-panel {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            border-radius: 10px;
+            padding: 48px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-panel h2 {
+            font-size: 1.85rem;
+            margin-bottom: 14px;
+        }
+
+        .contact-panel p {
+            color: #cbd5e1;
+            margin-bottom: 24px;
+        }
+
+        .contact-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 24px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            font-size: 0.95rem;
+        }
+
+        .contact-details div {
+            margin-bottom: 12px;
+        }
+
+        .contact-details div:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-details strong {
+            color: #38bdf8;
+            display: block;
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+        }
+
+        .contact-details a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer & Legal */
+        footer {
+            background: #0b1120;
+            color: #94a3b8;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .legal-links button {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-left: 20px;
+            text-decoration: underline;
+        }
+
+        .legal-links button:hover {
+            color: #38bdf8;
+        }
+
+        .legal-box {
+            display: none;
+            margin-top: 24px;
+            padding: 24px;
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 6px;
+            line-height: 1.6;
+        }
+
+        .legal-box.active {
+            display: block;
+        }
+
+        .legal-box h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .legal-box h4 {
+            color: #38bdf8;
+            margin: 14px 0 6px;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .contact-panel {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-inner">
+            <a href="#" class="logo">DACH-PL <span>ENGINEERING</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#profil">Kompetenzprofil</a></li>
+                    <li><a href="#methodik">Methodik</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                    <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">DE / PL</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="hero-tag">Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen</span>
+            <h1 id="heroTitle">Technologische Brücke zwischen DACH-Entwicklung und polnischer Fertigungskompetenz.</h1>
+            <p id="heroDesc">Unabhängige Ingenieurberatung aus der Region Stuttgart: System- und Test-Engineering, fundierte technische Lieferantenevaluierung sowie Prozessindustrialisierung in Polen – präzise, normgerecht und ohne Sprachbarrieren.</p>
+            <div class="cta-group">
+                <a href="#kontakt" class="btn btn-primary">Projektanfrage stellen</a>
+                <a href="#leistungen" class="btn btn-outline">Leistungsspektrum ansehen</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Ingenieurleistungen</span>
+                <h2>Technische Expertise entlang des Produktlebenszyklus</h2>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="card-num">01 // R&D & TESTING</span>
+                    <h3>System- & Test-Engineering</h3>
+                    <p>Entwicklung durchgängiger Prüfkonzepte und Testsysteme vom frühen Prototypenstadium bis zur Serienabsicherung.</p>
+                    <ul>
+                        <li>Testkonzepte für Elektronik & Antriebssysteme</li>
+                        <li>End-of-Line (EoL) Prüfstandskonzeption</li>
+                        <li>HIL / SIL Integration & Systemvalidierung</li>
+                        <li>Root-Cause-Analyse auf Komponentenebene</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <span class="card-num">02 // TECHNICAL ASSESSMENT</span>
+                    <h3>Technische Lieferantenevaluierung</h3>
+                    <p>Objektive ingenieurtechnische Bewertung potenzieller Fertigungspartner in Polen (EMS, Mechanik, Baugruppen) vor Auftragsvergabe.</p>
+                    <ul>
+                        <li>Analyse der Fertigungs- & Prüftiefe</li>
+                        <li>Bewertung des Maschinenparks & der Prozessreife</li>
+                        <li>Technische Machbarkeitsprüfung (DfM / DfT)</li>
+                        <li>Unabhängige Entscheidungsberichte für DACH-OEMs</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <span class="card-num">03 // INDUSTRIALIZATION</span>
+                    <h3>Industrialisierung & Technologietransfer</h3>
+                    <p>Strukturierte Begleitung von Serienanläufen und Verlagerungsprojekten zwischen Deutschland, Österreich, der Schweiz und Polen.</p>
+                    <ul>
+                        <li>Prozessaudits & Qualitätsbegleitung vor Ort</li>
+                        <li>FMEA-Moderation & 8D-Problemlösung</li>
+                        <li>Inbetriebnahme von Prüfmitteln beim Lieferanten</li>
+                        <li>Direkte technische Schnittstelle F&E ↔ Fertigung</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profil" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Kompetenzprofil</span>
+                <h2>Warum DACH-PL Engineering?</h2>
+            </div>
+
+            <div class="facts-grid">
+                <div class="fact-box">
+                    <strong>~20 Jahre R&D-Erfahrung</strong>
+                    <span>Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
+                </div>
+                <div class="fact-box">
+                    <strong>Zweisprachig auf Ingenieurniveau</strong>
+                    <span>Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
+                </div>
+                <div class="fact-box">
+                    <strong>Praxiserprobte Transfer-Erfahrung</strong>
+                    <span>Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronikfertigungen in Polen und Osteuropa.</span>
+                </div>
+                <div class="fact-box">
+                    <strong>100 % Ingenieur-Unabhängigkeit</strong>
+                    <span>Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="methodik">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Arbeitsweise</span>
+                <h2>Strukturierte Projektabwicklung in drei Phasen</h2>
+            </div>
+
+            <div class="steps">
+                <div class="step">
+                    <span class="step-badge">PHASE 01</span>
+                    <h4>Technische Anforderungsanalyse</h4>
+                    <p>Klärung der Lastenhefte, Prüfspezifikationen, Qualitätsanforderungen und technologischen Rahmenbedingungen mit Ihrem Engineering-Team.</p>
+                </div>
+                <div class="step">
+                    <span class="step-badge">PHASE 02</span>
+                    <h4>Evaluierung & Konzeptentwicklung</h4>
+                    <p>Vor-Ort-Begehung der Fertigungslinien in Polen bzw. Ausarbeitung belastbarer Test- und Industrialisierungskonzepte nach DACH-Standards.</p>
+                </div>
+                <div class="step">
+                    <span class="step-badge">PHASE 03</span>
+                    <h4>Umsetzung & Serienbegleitung</h4>
+                    <p>Begleitung von Musterphasen, Prüfstands-Abnahmen, Prozessoptimierungen und nachhaltige Stabilisierung bis zum sicheren Serienanlauf (SOP).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt">
+        <div class="container">
+            <div class="contact-panel">
+                <div>
+                    <h2>Projektgespräch vereinbaren</h2>
+                    <p>Planen Sie ein Testsystem-Projekt, eine technische Lieferantenbewertung in Polen oder benötigen Sie Unterstützung bei der Industrialisierung? Ich freue mich auf den fachlichen Austausch.</p>
+                    <a href="mailto:j.wisniewski@dach-pl.de?subject=Projektanfrage%20DACH-PL%20Engineering" class="btn btn-primary">Direkt per E-Mail anfragen</a>
+                </div>
+                <div class="contact-details">
+                    <div>
+                        <strong>Ansprechpartner</strong>
+                        Mgr inż. Jacek Wiszniewski
+                    </div>
+                    <div>
+                        <strong>Standort</strong>
+                        Leinfelden-Echterdingen (Region Stuttgart)
+                    </div>
+                    <div>
+                        <strong>E-Mail</strong>
+                        <a href="mailto:j.wisniewski@dach-pl.de">j.wisniewski@dach-pl.de</a>
+                    </div>
+                    <div>
+                        <strong>Projektverfügbarkeit</strong>
+                        Ab Januar 2027 (DACH & Polen vor Ort / Remote)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.</div>
+                <div class="legal-links">
+                    <button onclick="toggleLegal('impressum')">Impressum</button>
+                    <button onclick="toggleLegal('datenschutz')">Datenschutzerklärung</button>
+                </div>
+            </div>
+
+            <!-- IMPRESSUM -->
+            <div id="impressum" class="legal-box">
+                <h3>Impressum (Angaben gemäß § 5 DDG)</h3>
+                <p><strong>DACH-PL Engineering</strong><br>
+                Jacek Wiszniewski – Beratender Ingenieur / Freiberufler (§ 18 EStG)<br>
+                [Straße und Hausnummer ergänzen]<br>
+                70771 Leinfelden-Echterdingen<br>
+                Deutschland</p>
+
+                <h4>Kontakt</h4>
+                <p>E-Mail: j.wisniewski@dach-pl.de<br>
+                Telefon: [Telefonnummer ergänzen]</p>
+
+                <h4>Berufsbezeichnung und berufsrechtliche Regelungen</h4>
+                <p>Akademischer Grad: Magister Inżynier (Elektrotechnik), verliehen in der Republik Polen (Universität Zielona Góra).<br>
+                Tätigkeit als freiberuflicher Ingenieur im Sinne des § 18 Abs. 1 Nr. 1 EStG.</p>
+
+                <h4>Umsatzsteuer-ID</h4>
+                <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: [wird nach Erteilung ergänzt]</p>
+
+                <h4>Redaktionell verantwortlich</h4>
+                <p>Jacek Wiszniewski, Anschrift wie oben.</p>
+            </div>
+
+            <!-- DATENSCHUTZ -->
+            <div id="datenschutz" class="legal-box">
+                <h3>Datenschutzerklärung (DSGVO)</h3>
+                <h4>1. Datenschutz auf einen Blick</h4>
+                <p>Diese Website dient ausschließlich der Information über das Ingenieurbüro DACH-PL Engineering. Es werden keine Tracking-Cookies, keine Analyse-Tools (wie Google Analytics) und keine externen Schriftarten-Server eingesetzt.</p>
+
+                <h4>2. Verantwortliche Stelle</h4>
+                <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
+                Jacek Wiszniewski, Leinfelden-Echterdingen, E-Mail: j.wisniewski@dach-pl.de</p>
+
+                <h4>3. Hosting und Server-Log-Dateien</h4>
+                <p>Beim Aufruf dieser statischen Website erhebt der Hosting-Provider automatisch technisch notwendige Verbindungsdaten (IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp) zur Gewährleistung der Systemsicherheit und Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO). Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.</p>
+
+                <h4>4. Kontaktaufnahme per E-Mail</h4>
+                <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+
+                <h4>5. Ihre Rechte</h4>
+                <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Löschung dieser Daten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleLegal(id) {
+            const target = document.getElementById(id);
+            const otherId = id === 'impressum' ? 'datenschutz' : 'impressum';
+            document.getElementById(otherId).classList.remove('active');
+            target.classList.toggle('active');
+            if (target.classList.contains('active')) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function toggleLang() {
+            alert("Zweisprachige DE/PL-Umschaltung wird im nächsten Schritt vollständig hinterlegt (aktuell: Deutsch als Hauptversion).");
+        }
+    </script>
+</body>
+</html>
