@@ -929,8 +929,9 @@
 
         let currentLang = 'de';
 
-        function toggleLang() {
-            currentLang = currentLang === 'de' ? 'pl' : 'de';
+        function setLang(lang) {
+            if (lang !== 'de' && lang !== 'pl') return;
+            currentLang = lang;
             document.documentElement.lang = currentLang;
 
             document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -947,6 +948,16 @@
             document.querySelectorAll('.legal-pl-note').forEach(note => {
                 note.style.display = currentLang === 'pl' ? 'block' : 'none';
             });
+        }
+
+        function toggleLang() {
+            setLang(currentLang === 'de' ? 'pl' : 'de');
+        }
+
+        // Automatyczne przełączenie języka z adresu URL (np. ?lang=pl)
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('lang') === 'pl') {
+            setLang('pl');
         }
 
         function toggleLegal(id) {
