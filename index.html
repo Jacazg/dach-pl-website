@@ -110,7 +110,7 @@
         nav ul {
             display: flex;
             list-style: none;
-            gap: 28px;
+            gap: 22px;
             align-items: center;
         }
 
@@ -214,6 +214,18 @@
             background: rgba(255, 255, 255, 0.05);
         }
 
+        .btn-outline-dark {
+            border: 1px solid #cbd5e1;
+            color: var(--bg-dark);
+            background: var(--bg-secondary);
+        }
+
+        .btn-outline-dark:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: #f0f9ff;
+        }
+
         /* Sections General */
         section {
             padding: 80px 0;
@@ -247,6 +259,13 @@
             color: var(--bg-dark);
             letter-spacing: -0.01em;
             text-wrap: balance;
+        }
+
+        .section-intro {
+            margin-top: 14px;
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.65;
         }
 
         /* Cards Grid */
@@ -288,6 +307,10 @@
             color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 18px;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
         }
 
         .card ul {
@@ -373,6 +396,44 @@
         .step p {
             font-size: 0.92rem;
             color: var(--text-muted);
+        }
+
+        /* TOM Download Bar */
+        .tom-box {
+            margin-top: 28px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tom-box-text strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--bg-dark);
+            margin-bottom: 4px;
+        }
+
+        .tom-box-text span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .tom-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tom-actions .btn {
+            padding: 11px 20px;
+            font-size: 0.9rem;
         }
 
         /* Contact Box */
@@ -504,8 +565,24 @@
         }
 
         @media (max-width: 1024px) {
+            nav ul {
+                gap: 16px;
+            }
+            nav a {
+                font-size: 0.88rem;
+            }
             .steps {
                 grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            nav ul {
+                display: none;
+            }
+            .mobile-lang {
+                display: inline-block;
+                padding: 4px 10px;
             }
         }
 
@@ -516,12 +593,15 @@
             .container {
                 padding: 0 16px;
             }
-            nav ul {
-                display: none;
+            .tom-box {
+                padding: 20px;
             }
-            .mobile-lang {
-                display: inline-block;
-                padding: 4px 10px;
+            .tom-actions {
+                width: 100%;
+            }
+            .tom-actions .btn {
+                width: 100%;
+                text-align: center;
             }
             .logo {
                 gap: 7px;
@@ -618,6 +698,7 @@
                     <li><a href="#leistungen" data-i18n="nav_services">Leistungen</a></li>
                     <li><a href="#profil" data-i18n="nav_profile">Kompetenzprofil</a></li>
                     <li><a href="#methodik" data-i18n="nav_method">Methodik</a></li>
+                    <li><a href="#sicherheit" data-i18n="nav_security">Informationssicherheit</a></li>
                     <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
                     <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">PL</button></li>
                 </ul>
@@ -748,6 +829,47 @@
         </div>
     </section>
 
+    <section id="sicherheit" class="section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label" data-i18n="sec_label">INFORMATIONSSICHERHEIT &amp; VERTRAGSSCHUTZ</span>
+                <h2 data-i18n="sec_title">Schutz Ihrer Entwicklungs- und&nbsp;Produktionsdaten</h2>
+                <p class="section-intro" data-i18n="sec_intro">Vertrauliche technische Unterlagen (Schaltpläne, Gerber-Daten, BOM, Prüfkonzepte) sowie Kalkulationen und Fertigungskapazitäten unterliegen strengen technischen und organisatorischen Schutzmaßnahmen – angelehnt an ISO/IEC 27001 und VDA ISA (TISAX®).</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <span class="card-num" data-i18n="sec_c1_tag">ACCESS &amp; ENCRYPTION</span>
+                    <h3 data-i18n="sec_c1_title">Projektisolation &amp; Verschlüsselung</h3>
+                    <p data-i18n="sec_c1_desc">Strikte logische Trennung von Kundendaten, vollflächige Laufwerksverschlüsselung (BitLocker / AES-256), Mehr-Faktor-Authentifizierung (MFA) sowie verschlüsselte Datenübertragung.</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-num" data-i18n="sec_c2_tag">ZERO-DATA-RETENTION · AI</span>
+                    <h3 data-i18n="sec_c2_title">Kein Upload in öffentliche KI-Systeme</h3>
+                    <p data-i18n="sec_c2_desc">Verbindlicher Verzicht auf die Eingabe oder Verarbeitung vertraulicher Kundendaten, Quellcodes oder Spezifikationen in öffentlichen Cloud-KI-Modellen (Zero-Data-Retention / No-Training).</p>
+                </div>
+
+                <div class="card">
+                    <span class="card-num" data-i18n="sec_c3_tag">NDA &amp; VDA ISA · DACH–PL</span>
+                    <h3 data-i18n="sec_c3_title">NDA-Konformität &amp; Lieferantenschutz</h3>
+                    <p data-i18n="sec_c3_desc">Weitergabe von RFQ-Unterlagen an EMS-Partner in Polen erfolgt ausschließlich nach schriftlicher Freigabe und direktem NDA. Gleichzeitig bleiben Fertigungsdaten der EMS-Betriebe strikt geschützt.</p>
+                </div>
+            </div>
+
+            <div class="tom-box">
+                <div class="tom-box-text">
+                    <strong data-i18n="sec_dl_title">Technische und Organisatorische Maßnahmen (TOM)</strong>
+                    <span data-i18n="sec_dl_desc">Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 3 Seiten).</span>
+                </div>
+                <div class="tom-actions">
+                    <a href="docs/TOM_Informationssicherheit_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Informationssicherheit_DACH-PL.pdf" class="btn btn-primary">TOM-Dokument herunterladen (DE – PDF)</a>
+                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" class="btn btn-outline-dark">Pobierz dokument TOM (PL – PDF)</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="kontakt">
         <div class="container">
             <div class="contact-panel">
@@ -842,6 +964,7 @@
                 nav_services: "Leistungen",
                 nav_profile: "Kompetenzprofil",
                 nav_method: "Methodik",
+                nav_security: "Informationssicherheit",
                 nav_contact: "Kontakt",
                 hero_tag: "Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen",
                 hero_title: "Ingenieurexpertise für den Technologietransfer DACH\u2060–\u2060Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.",
@@ -893,6 +1016,20 @@
                 s4_badge: "PHASE 04",
                 s4_title: "Serienbetreuung & Support auf Abruf",
                 s4_desc: "Langfristige Absicherung nach SOP: Begleitung bei Elektronikänderungen, Lieferantenwechseln und Vor-Ort-Einsätzen flexibel im festen Kontingent.",
+                sec_label: "INFORMATIONSSICHERHEIT & VERTRAGSSCHUTZ",
+                sec_title: "Schutz Ihrer Entwicklungs- und\u00A0Produktionsdaten",
+                sec_intro: "Vertrauliche technische Unterlagen (Schaltpläne, Gerber-Daten, BOM, Prüfkonzepte) sowie Kalkulationen und Fertigungskapazitäten unterliegen strengen technischen und organisatorischen Schutzmaßnahmen – angelehnt an ISO/IEC 27001 und VDA ISA (TISAX®).",
+                sec_c1_tag: "ACCESS & ENCRYPTION",
+                sec_c1_title: "Projektisolation & Verschlüsselung",
+                sec_c1_desc: "Strikte logische Trennung von Kundendaten, vollflächige Laufwerksverschlüsselung (BitLocker / AES-256), Mehr-Faktor-Authentifizierung (MFA) sowie verschlüsselte Datenübertragung.",
+                sec_c2_tag: "ZERO-DATA-RETENTION · AI",
+                sec_c2_title: "Kein Upload in öffentliche KI-Systeme",
+                sec_c2_desc: "Verbindlicher Verzicht auf die Eingabe oder Verarbeitung vertraulicher Kundendaten, Quellcodes oder Spezifikationen in öffentlichen Cloud-KI-Modellen (Zero-Data-Retention / No-Training).",
+                sec_c3_tag: "NDA & VDA ISA · DACH–PL",
+                sec_c3_title: "NDA-Konformität & Lieferantenschutz",
+                sec_c3_desc: "Weitergabe von RFQ-Unterlagen an EMS-Partner in Polen erfolgt ausschließlich nach schriftlicher Freigabe und direktem NDA. Gleichzeitig bleiben Fertigungsdaten der EMS-Betriebe strikt geschützt.",
+                sec_dl_title: "Technische und Organisatorische Maßnahmen (TOM)",
+                sec_dl_desc: "Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 3 Seiten).",
                 cnt_title: "Projektgespräch vereinbaren",
                 cnt_desc: "Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.",
                 cnt_btn: "Direkt per E-Mail anfragen",
@@ -908,6 +1045,7 @@
                 nav_services: "Zakres usług",
                 nav_profile: "Profil kompetencji",
                 nav_method: "Metodyka",
+                nav_security: "Bezpieczeństwo",
                 nav_contact: "Kontakt",
                 hero_tag: "Biuro Inżynierskie System- & Test-Engineering | Industrializacja DACH–Polska",
                 hero_title: "Ekspertyza inżynierska dla transferu technologii DACH\u2060–\u2060Polska: Od rozwoju elektroniki po industrializację produkcji seryjnej.",
@@ -959,6 +1097,20 @@
                 s4_badge: "FAZA 04",
                 s4_title: "Opieka po SOP i\u00A0wsparcie na wezwanie",
                 s4_desc: "Stałe wsparcie w produkcji seryjnej: nadzór nad zmianami w elektronice, kwalifikacją nowych dostawców oraz wizytami na miejscu w elastycznym pakiecie.",
+                sec_label: "BEZPIECZEŃSTWO INFORMACJI I OCHRONA POUFNOŚCI",
+                sec_title: "Ochrona Państwa danych rozwojowych i\u00A0produkcyjnych",
+                sec_intro: "Poufna dokumentacja techniczna (schematy, pliki Gerber, BOM, koncepcje testowe) oraz kalkulacje i\u00A0dane o\u00A0mocach produkcyjnych podlegają rygorystycznym środkom technicznym i\u00A0organizacyjnym – wzorowanym na ISO/IEC 27001 oraz VDA ISA (TISAX®).",
+                sec_c1_tag: "DOSTĘP I SZYFROWANIE",
+                sec_c1_title: "Izolacja projektowa i szyfrowanie",
+                sec_c1_desc: "Ścisła separacja logiczna danych poszczególnych klientów, pełne szyfrowanie dysków (BitLocker / AES-256), uwierzytelnianie wieloskładnikowe (MFA) oraz szyfrowany transfer plików.",
+                sec_c2_tag: "POLITYKA AI · ZERO-RETENTION",
+                sec_c2_title: "Zakaz przesyłania danych do publicznego AI",
+                sec_c2_desc: "Bezwzględny zakaz wprowadzania i przetwarzania poufnej dokumentacji klientów, kodów źródłowych czy specyfikacji w publicznych modelach AI w chmurze (gwarancja braku trenowania na danych).",
+                sec_c3_tag: "NDA I VDA ISA · DACH–PL",
+                sec_c3_title: "Zgodność z NDA i ochrona obu stron",
+                sec_c3_desc: "Przekazywanie dokumentacji zapytań (RFQ) do zakładów EMS następuje wyłącznie po pisemnej zgodzie zleceniodawcy i podpisaniu bezpośredniego NDA. Równocześnie dane technologiczne i cenniki EMS są ściśle chronione.",
+                sec_dl_title: "Środki Techniczne i Organizacyjne (TOM)",
+                sec_dl_desc: "Udokumentowane standardy bezpieczeństwa jako załącznik do umowy NDA (stan: grudzień 2026, 3 strony).",
                 cnt_title: "Umów rozmowę projektową",
                 cnt_desc: "Planują Państwo projekt systemu testowego, industrializację elektroniki lub techniczną ocenę dostawcy w Polsce bądź w regionie DACH? Zapraszam do merytorycznej rozmowy.",
                 cnt_btn: "Wyślij zapytanie e-mail",
