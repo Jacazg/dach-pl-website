@@ -242,10 +242,12 @@
         }
 
         .section-header h2 {
-            font-size: 2rem;
+            font-size: clamp(1.18rem, 3.2vw, 2rem);
             font-weight: 700;
+            line-height: 1.25;
             color: var(--bg-dark);
             letter-spacing: -0.01em;
+            text-wrap: balance;
         }
 
         /* Cards Grid */
@@ -686,7 +688,10 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-label" data-i18n="prof_label">Kompetenzprofil</span>
-                <h2 data-i18n="prof_title">Ihr Experte für DACH ↔ Polen: Elektrotechnik &amp; Deutsch/Polnisch aus einer Hand</h2>
+                <h2>
+                    <span data-i18n="prof_title_1">Ihr Experte für DACH&nbsp;↔&nbsp;PL:</span><br>
+                    <span data-i18n="prof_title_2">Elektrotechnik / Elektronik und&nbsp;Deutsch/Polnisch aus&nbsp;einer&nbsp;Hand</span>
+                </h2>
             </div>
 
             <div class="facts-grid">
@@ -704,7 +709,7 @@
                 </div>
                 <div class="fact-box">
                     <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
-                    <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
+                    <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
                 </div>
             </div>
         </div>
@@ -839,7 +844,7 @@
                 nav_contact: "Kontakt",
                 hero_tag: "Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen",
                 hero_title: "Ingenieurexpertise für den Technologietransfer DACH–Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.",
-                hero_desc: "Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen beiderseits der Grenze – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung in Deutschland und Polen.",
+                hero_desc: "Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.",
                 hero_cta1: "Projektanfrage stellen",
                 hero_cta2: "Leistungsspektrum ansehen",
                 srv_label: "Ingenieurleistungen",
@@ -863,7 +868,8 @@
                 c3_l3: "Inbetriebnahme & Abnahme von EoL-Prüfmitteln beim Lieferanten",
                 c3_l4: "Direkte technische Schnittstelle R&D ↔ Fertigung (DE / PL)",
                 prof_label: "Kompetenzprofil",
-                prof_title: "Ihr Experte für DACH ↔ Polen: Elektrotechnik & Deutsch/Polnisch aus einer Hand",
+                prof_title_1: "Ihr Experte für DACH\u00A0↔\u00A0PL:",
+                prof_title_2: "Elektrotechnik / Elektronik und\u00A0Deutsch/Polnisch aus\u00A0einer\u00A0Hand",
                 f1_title: "Über 20 Jahre R&D-Erfahrung",
                 f1_desc: "Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.",
                 f2_title: "Zweisprachig auf Ingenieurniveau",
@@ -871,7 +877,7 @@
                 f3_title: "Praxiserprobte Transfer-Erfahrung",
                 f3_desc: "Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.",
                 f4_title: "100 % Ingenieur-Unabhängigkeit",
-                f4_desc: "Reine freiberufliche Ingenieurberatung (§ 18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.",
+                f4_desc: "Reine freiberufliche Ingenieurberatung (§\u00A018 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.",
                 meth_label: "Arbeitsweise",
                 meth_title: "Strukturierte Projektabwicklung in vier Phasen",
                 s1_badge: "PHASE 01",
@@ -928,7 +934,8 @@
                 c3_l3: "Uruchomienie i odbiór techniczny testerów EoL u dostawcy",
                 c3_l4: "Bezpośredni interfejs techniczny R&D ↔ Produkcja (DE / PL)",
                 prof_label: "Profil kompetencji",
-                prof_title: "Państwa ekspert na osi DACH ↔ Polska: elektrotechnika i języki PL/DE z jednej ręki",
+                prof_title_1: "Państwa ekspert na\u00A0osi DACH\u00A0↔\u00A0PL:",
+                prof_title_2: "elektrotechnika / elektronika i\u00A0języki PL/DE z\u00A0jednej\u00A0ręki",
                 f1_title: "Ponad 20 lat doświadczenia w R&D",
                 f1_desc: "Wieloletnia praktyka rozwojowa w wielkoseryjnej produkcji elektroniki i elektronarzędzi w regionie Stuttgartu.",
                 f2_title: "Dwujęzyczność na poziomie inżynierskim",
@@ -936,9 +943,9 @@
                 f3_title: "Sprawdzona praktyka transferowa",
                 f3_desc: "Udokumentowane doświadczenie projektowe w industrializacji produkcji elektroniki i układów napędowych między Niemcami a Polską.",
                 f4_title: "100 % niezależności inżynierskiej",
-                f4_desc: "Czyste doradztwo inżynieryjne w ramach wolnego zawodu (§ 18 EStG) – obiektywne, neutralne i ukierunkowane wyłącznie na cele techniczne.",
+                f4_desc: "Czyste doradztwo inżynieryjne w ramach wolnego zawodu (§\u00A018 EStG) – obiektywne, neutralne i ukierunkowane wyłącznie na cele techniczne.",
                 meth_label: "Metodyka pracy",
-                meth_title: "Ustrukturyzowana realizacja projektów w czterech fazach",
+                meth_title: "Ustrukturyzowana realizacja projektów w\u00A0czterech fazach",
                 s1_badge: "FAZA 01",
                 s1_title: "Techniczna analiza wymagań",
                 s1_desc: "Uzgodnienie specyfikacji wymagań, kryteriów testowych, wymogów jakościowych oraz ram technologicznych z Państwa zespołem inżynieryjnym.",
@@ -949,7 +956,7 @@
                 s3_title: "Wdrożenie i wsparcie uruchomienia serii",
                 s3_desc: "Nadzór nad partiami prototypowymi, odbiory stanowisk testowych, optymalizacja procesów oraz stabilizacja aż do bezpiecznego startu produkcji seryjnej (SOP).",
                 s4_badge: "FAZA 04",
-                s4_title: "Opieka po SOP i wsparcie na wezwanie",
+                s4_title: "Opieka po SOP i\u00A0wsparcie na wezwanie",
                 s4_desc: "Stałe wsparcie w produkcji seryjnej: nadzór nad zmianami w elektronice, kwalifikacją nowych dostawców oraz wizytami na miejscu w elastycznym pakiecie.",
                 cnt_title: "Umów rozmowę projektową",
                 cnt_desc: "Planują Państwo projekt systemu testowego, industrializację elektroniki lub techniczną ocenę dostawcy w Polsce bądź w regionie DACH? Zapraszam do merytorycznej rozmowy.",
