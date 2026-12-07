@@ -144,6 +144,31 @@
             color: var(--accent);
         }
 
+        .mobile-controls {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--bg-secondary);
+            color: var(--bg-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .menu-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
         /* Hero Section */
         .hero {
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -229,6 +254,7 @@
         /* Sections General */
         section {
             padding: 80px 0;
+            scroll-margin-top: 84px;
         }
 
         .section-alt {
@@ -579,10 +605,42 @@
         @media (max-width: 900px) {
             nav ul {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 24px 16px;
+            }
+            nav.open ul {
+                display: flex;
+            }
+            nav ul li {
+                border-bottom: 1px solid var(--border);
+            }
+            nav ul li:nth-last-child(2) {
+                border-bottom: none;
+            }
+            nav ul li:last-child {
+                display: none;
+            }
+            nav a {
+                display: block;
+                padding: 12px 0;
+                font-size: 0.98rem;
+            }
+            .mobile-controls {
+                display: flex;
             }
             .mobile-lang {
                 display: inline-block;
                 padding: 4px 10px;
+                height: 32px;
             }
         }
 
@@ -593,6 +651,9 @@
             .container {
                 padding: 0 16px;
             }
+            nav ul {
+                padding: 8px 16px 16px;
+            }
             .tom-box {
                 padding: 20px;
             }
@@ -602,6 +663,8 @@
             .tom-actions .btn {
                 width: 100%;
                 text-align: center;
+                padding: 11px 12px;
+                font-size: 0.86rem;
             }
             .logo {
                 gap: 7px;
@@ -693,17 +756,26 @@
                 <div class="divider"></div>
                 <div class="right-person">Jacek Wiszniewski</div>
             </a>
-            <nav>
+            <nav id="mainNav" aria-label="Hauptnavigation">
                 <ul>
-                    <li><a href="#leistungen" data-i18n="nav_services">Leistungen</a></li>
-                    <li><a href="#profil" data-i18n="nav_profile">Kompetenzprofil</a></li>
-                    <li><a href="#methodik" data-i18n="nav_method">Methodik</a></li>
-                    <li><a href="#sicherheit" data-i18n="nav_security">Informationssicherheit</a></li>
-                    <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
+                    <li><a href="#leistungen" data-i18n="nav_services" onclick="closeMobileMenu()">Leistungen</a></li>
+                    <li><a href="#profil" data-i18n="nav_profile" onclick="closeMobileMenu()">Kompetenzprofil</a></li>
+                    <li><a href="#methodik" data-i18n="nav_method" onclick="closeMobileMenu()">Methodik</a></li>
+                    <li><a href="#sicherheit" data-i18n="nav_security" onclick="closeMobileMenu()">Informationssicherheit</a></li>
+                    <li><a href="#kontakt" data-i18n="nav_contact" onclick="closeMobileMenu()">Kontakt</a></li>
                     <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">PL</button></li>
                 </ul>
             </nav>
-            <button class="lang-switch mobile-lang" onclick="toggleLang()" id="langBtnMobile">PL</button>
+            <div class="mobile-controls">
+                <button class="lang-switch mobile-lang" onclick="toggleLang()" id="langBtnMobile">PL</button>
+                <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -863,8 +935,8 @@
                     <span data-i18n="sec_dl_desc">Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 3 Seiten).</span>
                 </div>
                 <div class="tom-actions">
-                    <a href="docs/TOM_Informationssicherheit_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Informationssicherheit_DACH-PL.pdf" class="btn btn-primary">TOM-Dokument herunterladen (DE – PDF)</a>
-                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" class="btn btn-outline-dark">Pobierz dokument TOM (PL – PDF)</a>
+                    <a href="docs/TOM_Informationssicherheit_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Informationssicherheit_DACH-PL.pdf" class="btn btn-primary">TOM-Dokument herunterladen (DE&nbsp;–&nbsp;PDF)</a>
+                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" target="_blank" rel="noopener" download="TOM_Bezpieczenstwo_Informacji_DACH-PL.pdf" class="btn btn-outline-dark">Pobierz dokument TOM (PL&nbsp;–&nbsp;PDF)</a>
                 </div>
             </div>
         </div>
@@ -1157,6 +1229,22 @@
 
         if (urlParams.get('lang') === 'pl' || (!urlParams.get('lang') && browserLang.startsWith('pl'))) {
             setLang('pl');
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const btn = document.getElementById('menuToggleBtn');
+            const isOpen = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+
+        function closeMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            const btn = document.getElementById('menuToggleBtn');
+            if (nav && nav.classList.contains('open')) {
+                nav.classList.remove('open');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            }
         }
 
         function toggleLegal(id) {
