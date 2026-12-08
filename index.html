@@ -9,14 +9,22 @@
     <style>
         :root {
             --bg-primary: #ffffff;
-            --bg-secondary: #f8fafc;
-            --bg-dark: #0f172a;
-            --text-main: #1e293b;
-            --text-muted: #475569;
+            --bg-secondary: #f9fafb;
+            --bg-dark: #111827;
+            --bg-dark-2: #1c2432;
+            --footer-bg: #090d16;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
             --text-light: #f1f5f9;
-            --accent: #0284c7;
-            --accent-hover: #0369a1;
-            --border: #e2e8f0;
+            --accent: #c81e1e;
+            --accent-hover: #991b1b;
+            --accent-on-dark: #facc15;
+            --hero-border: #ca8a04;
+            --tint-hover: #fef2f2;
+            --note-bg: rgba(202, 138, 4, 0.18);
+            --note-text: #fef08a;
+            --border: #e5e7eb;
+            --border-dark: #1f2937;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
@@ -171,16 +179,16 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
             color: var(--text-light);
             padding: 96px 0 88px;
-            border-bottom: 4px solid var(--accent);
+            border-bottom: 4px solid var(--hero-border);
         }
 
         .hero-tag {
             font-family: var(--font-mono);
             font-size: 0.85rem;
-            color: #38bdf8;
+            color: var(--accent-on-dark);
             text-transform: uppercase;
             letter-spacing: 0.08em;
             margin-bottom: 16px;
@@ -248,7 +256,7 @@
         .btn-outline-dark:hover {
             border-color: var(--accent);
             color: var(--accent);
-            background: #f0f9ff;
+            background: var(--tint-hover);
         }
 
         /* Sections General */
@@ -311,7 +319,7 @@
 
         .card:hover {
             border-color: var(--accent);
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 10px 25px -5px rgba(17, 24, 39, 0.06);
         }
 
         .card-num {
@@ -501,7 +509,7 @@
         }
 
         .contact-details strong {
-            color: #38bdf8;
+            color: var(--accent-on-dark);
             display: block;
             font-size: 0.8rem;
             font-family: var(--font-mono);
@@ -519,11 +527,11 @@
 
         /* Footer & Legal */
         footer {
-            background: #0b1120;
+            background: var(--footer-bg);
             color: #94a3b8;
             padding: 40px 0;
             font-size: 0.85rem;
-            border-top: 1px solid #1e293b;
+            border-top: 1px solid var(--border-dark);
         }
 
         .footer-top {
@@ -533,7 +541,7 @@
             flex-wrap: wrap;
             gap: 16px;
             padding-bottom: 24px;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid var(--border-dark);
         }
 
         .legal-links button {
@@ -547,14 +555,14 @@
         }
 
         .legal-links button:hover {
-            color: #38bdf8;
+            color: var(--accent-on-dark);
         }
 
         .legal-box {
             display: none;
             margin-top: 24px;
             padding: 24px;
-            background: #1e293b;
+            background: var(--bg-dark-2);
             color: #e2e8f0;
             border-radius: 6px;
             line-height: 1.6;
@@ -571,19 +579,19 @@
         }
 
         .legal-box h4 {
-            color: #38bdf8;
+            color: var(--accent-on-dark);
             margin: 14px 0 6px;
             font-size: 0.95rem;
         }
 
         .legal-pl-note {
             display: none;
-            background: rgba(2, 132, 199, 0.15);
-            border-left: 3px solid #38bdf8;
+            background: var(--note-bg);
+            border-left: 3px solid var(--accent-on-dark);
             padding: 10px 14px;
             margin-bottom: 16px;
             font-size: 0.85rem;
-            color: #bae6fd;
+            color: var(--note-text);
         }
 
         .mobile-lang {
