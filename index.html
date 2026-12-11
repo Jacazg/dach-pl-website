@@ -181,53 +181,53 @@
         .hero {
             background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
             color: var(--text-light);
-            padding: 34px 0 72px;
+            padding: 0 0 72px;
             border-bottom: 4px solid var(--hero-border);
         }
 
         .hero-usp {
-            max-width: 940px;
-            margin: 0 auto 38px;
-            padding: 25px 30px;
-            text-align: center;
-            border-radius: 10px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(90deg, rgba(202, 138, 4, 0.10) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(200, 30, 30, 0.10) 100%), rgba(12, 19, 34, 0.88);
-            border: 1px solid rgba(255, 255, 255, 0.20);
-            border-left: 4px solid var(--hero-border);
-            border-right: 4px solid var(--accent);
-            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+            background: rgba(9, 13, 22, 0.82);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.30);
+            padding: 20px 0;
         }
 
-        .hero-usp::before {
+        .hero-usp-inner {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .hero-usp-inner::before {
             content: "";
             position: absolute;
-            top: 0;
             left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--hero-border) 0%, #ffffff 50%, var(--accent) 100%);
+            top: 2px;
+            bottom: 2px;
+            width: 4px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--hero-border) 0%, #ffffff 50%, var(--accent) 100%);
         }
 
         .hero-usp-title {
-            font-family: var(--font-mono);
-            font-size: clamp(1.06rem, 2.15vw, 1.68rem);
+            font-family: var(--font-sans);
+            font-size: clamp(1.22rem, 2.35vw, 1.82rem);
             font-weight: 800;
-            letter-spacing: -0.025em;
-            line-height: 1.26;
+            letter-spacing: -0.02em;
+            line-height: 1.24;
             color: #ffffff;
+            margin-bottom: 5px;
             text-wrap: balance;
         }
 
         .hero-usp-sub {
             font-family: var(--font-sans);
-            font-size: clamp(0.92rem, 1.18vw, 1.02rem);
+            font-size: clamp(0.92rem, 1.15vw, 1.02rem);
             font-weight: 400;
-            line-height: 1.5;
-            color: #e2e8f0;
-            max-width: 68ch;
-            margin: 10px auto 0;
+            line-height: 1.48;
+            color: #cbd5e1;
+        }
+
+        .hero-body {
+            padding-top: 44px;
         }
 
         .hero-tag {
@@ -746,19 +746,23 @@
                 padding: 32px 24px;
             }
             .hero {
-                padding: 20px 0 42px;
+                padding: 0 0 42px;
             }
             .hero-usp {
-                padding: 17px 14px;
-                margin-bottom: 26px;
+                padding: 15px 0;
+            }
+            .hero-usp-inner {
+                padding-left: 14px;
             }
             .hero-usp-title {
-                font-size: 1.02rem;
-                line-height: 1.32;
+                font-size: 1.14rem;
+                line-height: 1.28;
             }
             .hero-usp-sub {
-                font-size: 0.84rem;
-                margin-top: 8px;
+                font-size: 0.85rem;
+            }
+            .hero-body {
+                padding-top: 26px;
             }
             .hero-tag {
                 font-size: 0.70rem;
@@ -822,11 +826,15 @@
     </header>
 
     <section class="hero">
-        <div class="container">
-            <div class="hero-usp">
-                <div class="hero-usp-title" data-i18n="hero_usp_title">100&#160;%&#160;Engineering, 0&#160;%&#160;Kooperationsaufschlag</div>
-                <div class="hero-usp-sub" data-i18n="hero_usp_sub">Sie vergüten reine Ingenieurleistung – Ihre Verträge und Konditionen verhandeln Sie direkt mit Ihrem Partnerunternehmen.</div>
+        <div class="hero-usp">
+            <div class="container">
+                <div class="hero-usp-inner">
+                    <div class="hero-usp-title" data-i18n="hero_usp_title">100&#160;%&#160;Engineering, 0&#160;%&#160;Kooperationsaufschlag</div>
+                    <div class="hero-usp-sub" data-i18n="hero_usp_sub">Sie vergüten reine Ingenieurleistung – Ihre Verträge und Konditionen verhandeln Sie direkt mit Ihrem Partnerunternehmen.</div>
+                </div>
             </div>
+        </div>
+        <div class="container hero-body">
             <span class="hero-tag" data-i18n="hero_tag">Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen</span>
             <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH&#8288;–&#8288;Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
             <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.</p>
