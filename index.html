@@ -181,35 +181,80 @@
         .hero {
             background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
             color: var(--text-light);
-            padding: 96px 0 88px;
+            padding: 34px 0 72px;
             border-bottom: 4px solid var(--hero-border);
+        }
+
+        .hero-usp {
+            max-width: 940px;
+            margin: 0 auto 38px;
+            padding: 25px 30px;
+            text-align: center;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(202, 138, 4, 0.10) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(200, 30, 30, 0.10) 100%), rgba(12, 19, 34, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.20);
+            border-left: 4px solid var(--hero-border);
+            border-right: 4px solid var(--accent);
+            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-usp::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--hero-border) 0%, #ffffff 50%, var(--accent) 100%);
+        }
+
+        .hero-usp-title {
+            font-family: var(--font-mono);
+            font-size: clamp(1.06rem, 2.15vw, 1.68rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.26;
+            color: #ffffff;
+            text-wrap: balance;
+        }
+
+        .hero-usp-sub {
+            font-family: var(--font-sans);
+            font-size: clamp(0.92rem, 1.18vw, 1.02rem);
+            font-weight: 400;
+            line-height: 1.5;
+            color: #e2e8f0;
+            max-width: 68ch;
+            margin: 10px auto 0;
         }
 
         .hero-tag {
             font-family: var(--font-mono);
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--accent-on-dark);
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             display: block;
         }
 
         .hero h1 {
-            font-size: clamp(1.65rem, 3.2vw, 2.75rem);
+            font-size: clamp(1.48rem, 2.55vw, 2.25rem);
             font-weight: 800;
-            line-height: 1.18;
+            line-height: 1.2;
             letter-spacing: -0.02em;
             max-width: 100%;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             text-wrap: balance;
         }
 
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.06rem;
             color: #cbd5e1;
             max-width: 100%;
-            margin-bottom: 36px;
+            margin-bottom: 32px;
         }
 
         .cta-group {
@@ -701,20 +746,33 @@
                 padding: 32px 24px;
             }
             .hero {
-                padding: 56px 0 52px;
+                padding: 20px 0 42px;
+            }
+            .hero-usp {
+                padding: 17px 14px;
+                margin-bottom: 26px;
+            }
+            .hero-usp-title {
+                font-size: 1.02rem;
+                line-height: 1.32;
+            }
+            .hero-usp-sub {
+                font-size: 0.84rem;
+                margin-top: 8px;
             }
             .hero-tag {
-                font-size: 0.72rem;
+                font-size: 0.70rem;
                 letter-spacing: 0.05em;
             }
             .hero h1 {
-                font-size: 1.65rem;
-                line-height: 1.22;
+                font-size: 1.38rem;
+                line-height: 1.24;
                 hyphens: auto;
                 -webkit-hyphens: auto;
             }
             .hero p {
-                font-size: 1rem;
+                font-size: 0.95rem;
+                margin-bottom: 24px;
             }
         }
     </style>
@@ -765,6 +823,10 @@
 
     <section class="hero">
         <div class="container">
+            <div class="hero-usp">
+                <div class="hero-usp-title" data-i18n="hero_usp_title">100&#160;%&#160;Engineering, 0&#160;%&#160;Kooperationsaufschlag</div>
+                <div class="hero-usp-sub" data-i18n="hero_usp_sub">Sie vergüten reine Ingenieurleistung – Ihre Verträge und Konditionen verhandeln Sie direkt mit Ihrem Partnerunternehmen.</div>
+            </div>
             <span class="hero-tag" data-i18n="hero_tag">Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen</span>
             <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH&#8288;–&#8288;Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
             <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.</p>
@@ -1022,6 +1084,8 @@
                 nav_method: "Methodik",
                 nav_security: "Informationssicherheit",
                 nav_contact: "Kontakt",
+                hero_usp_title: "100\u00A0%\u00A0Engineering, 0\u00A0%\u00A0Kooperationsaufschlag",
+                hero_usp_sub: "Sie vergüten reine Ingenieurleistung – Ihre Verträge und Konditionen verhandeln Sie direkt mit Ihrem Partnerunternehmen.",
                 hero_tag: "Ingenieurbüro für System- & Test-Engineering | Industrialisierung DACH–Polen",
                 hero_title: "Ingenieurexpertise für den Technologietransfer DACH\u2060–\u2060Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.",
                 hero_desc: "Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.",
@@ -1103,6 +1167,8 @@
                 nav_method: "Metodyka",
                 nav_security: "Bezpieczeństwo",
                 nav_contact: "Kontakt",
+                hero_usp_title: "100\u00A0%\u00A0inżynierii, 0\u00A0%\u00A0narzutu\u00A0na\u00A0współpracę",
+                hero_usp_sub: "Płacą Państwo wyłącznie za pracę inżynierską – umowy i warunki negocjują Państwo bezpośrednio z partnerem biznesowym.",
                 hero_tag: "Biuro Inżynierskie System- & Test-Engineering | Industrializacja DACH–Polska",
                 hero_title: "Ekspertyza inżynierska dla transferu technologii DACH\u2060–\u2060Polska: Od rozwoju elektroniki po industrializację produkcji seryjnej.",
                 hero_desc: "Niezależne doradztwo inżynieryjne z regionu Stuttgartu z ponad 20-letnim doświadczeniem w rozwoju produkcji seryjnej i technice testowej. Wspieram przedsiębiorstwa przemysłowe w całym regionie DACH (Niemcy, Austria, Szwajcaria) oraz w Polsce – od rozwoju elektroniki i systemów, przez koncepcje testowe, aż po skuteczną industrializację oraz kwalifikację dostawców.",
