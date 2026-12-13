@@ -66,17 +66,130 @@
             height: 76px;
         }
 
-        /* Propozycja 3: Lockup Logo + DACH-PL / ENGINEERING | Jacek Wiszniewski */
+        /* Propozycja 3: Lockup 3D PCB Logo + DACH-PL / ENGINEERING | Jacek Wiszniewski */
         .logo {
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
         }
 
-        .logo svg {
+        /* 3D Rotating PCB Logo (Pure CSS + Inline SVG, Styl C: 360° with 3D tilt) */
+        .pcb-scene {
+            --s: 48px;
+            --t: 5.5px;
+            width: var(--s);
+            height: var(--s);
+            perspective: calc(var(--s) * 5.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
+        }
+
+        .pcb-board {
+            width: var(--s);
+            height: var(--s);
+            position: relative;
+            transform-style: preserve-3d;
+            animation: pcb-spin-tilt 8.5s linear infinite;
+        }
+
+        .logo:hover .pcb-board {
+            animation-play-state: paused;
+        }
+
+        @keyframes pcb-spin-tilt {
+            0%   { transform: rotateX(16deg) rotateZ(-4deg) rotateY(0deg); }
+            50%  { transform: rotateX(12deg) rotateZ(4deg) rotateY(180deg); }
+            100% { transform: rotateX(16deg) rotateZ(-4deg) rotateY(360deg); }
+        }
+
+        .pcb-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 3px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .pcb-front {
+            background:
+                radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96)),
+                repeating-linear-gradient(0deg, rgba(15, 25, 38, 0.03) 0 1px, transparent 1px 6px),
+                repeating-linear-gradient(90deg, rgba(15, 25, 38, 0.03) 0 1px, transparent 1px 6px);
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+            transform: translateZ(calc(var(--t) / 2));
+        }
+
+        .pcb-back {
+            background: radial-gradient(circle at 26% 20%, #1e293b 0%, #0b111c 72%, #070b12 100%);
+            border: 1px solid #334155;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            transform: rotateY(180deg) translateZ(calc(var(--t) / 2));
+        }
+
+        .pcb-face svg {
+            width: 88%;
+            height: 88%;
             display: block;
+            flex-shrink: 0;
+        }
+
+        .pcb-edge {
+            position: absolute;
+            backface-visibility: visible;
+            pointer-events: none;
+        }
+
+        .pcb-edge-right,
+        .pcb-edge-left {
+            width: var(--t);
+            height: calc(var(--s) - 2px);
+            top: 1px;
+            left: calc((var(--s) - var(--t)) / 2);
+            background: linear-gradient(
+                90deg,
+                #0f172a 0%, #0f172a 14%,
+                #d49407 14%, #d49407 24%,
+                #8a9a5b 24%, #a5b378 50%, #7c8b50 76%,
+                #d49407 76%, #d49407 86%,
+                #e2e8f0 86%, #e2e8f0 100%
+            );
+        }
+
+        .pcb-edge-right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+        .pcb-edge-left  { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+
+        .pcb-edge-top,
+        .pcb-edge-bottom {
+            width: calc(var(--s) - 2px);
+            height: var(--t);
+            left: 1px;
+            top: calc((var(--s) - var(--t)) / 2);
+            background: linear-gradient(
+                180deg,
+                #0f172a 0%, #0f172a 14%,
+                #d49407 14%, #d49407 24%,
+                #7c8b50 24%, #a5b378 50%, #8a9a5b 76%,
+                #d49407 76%, #d49407 86%,
+                #e2e8f0 86%, #e2e8f0 100%
+            );
+        }
+
+        .pcb-edge-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+        .pcb-edge-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pcb-board {
+                animation: none;
+                transform: rotateX(12deg) rotateY(0deg);
+            }
         }
 
         .logo .left-brand {
@@ -777,11 +890,11 @@
                 font-size: 0.86rem;
             }
             .logo {
-                gap: 7px;
+                gap: 8px;
             }
-            .logo svg {
-                width: 30px;
-                height: 30px;
+            .pcb-scene {
+                --s: 36px;
+                --t: 4.2px;
             }
             .logo .d-name {
                 font-size: 0.92rem;
@@ -842,16 +955,46 @@
 
     <header>
         <div class="container nav-inner">
-            <a href="#" class="logo">
-                <svg width="38" height="38" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-label="DACH-PL Logo">
-                    <path stroke="#111827" d="M6 23 L12 10" fill="none" stroke-width="4" stroke-linecap="round"/>
-                    <path stroke="#ca8a04" d="M12 10 H20" fill="none" stroke-width="4" stroke-linecap="round"/>
-                    <path stroke="#c81e1e" d="M20 10 L26 23" fill="none" stroke-width="4" stroke-linecap="round"/>
-                    <circle fill="#111827" cx="6" cy="23" r="4.2"/><circle fill="#ffffff" cx="6" cy="23" r="1.7"/>
-                    <circle fill="#ca8a04" cx="12" cy="10" r="4.2"/><circle fill="#ffffff" cx="12" cy="10" r="1.7"/>
-                    <circle fill="#ca8a04" cx="20" cy="10" r="4.2"/><circle fill="#ffffff" cx="20" cy="10" r="1.7"/>
-                    <circle fill="#c81e1e" cx="26" cy="23" r="4.4"/><circle fill="#ffffff" cx="26" cy="23" r="1.8"/>
-                </svg>
+            <a href="#" class="logo" aria-label="DACH-PL Engineering – Jacek Wiszniewski">
+                <div class="pcb-scene" aria-hidden="true">
+                    <div class="pcb-board">
+                        <div class="pcb-face pcb-front">
+                            <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3.2" cy="3.2" r="1.15" fill="#D49407"/><circle cx="3.2" cy="3.2" r="0.48" fill="#F8FAFC"/>
+                                <circle cx="32.8" cy="3.2" r="1.15" fill="#D49407"/><circle cx="32.8" cy="3.2" r="0.48" fill="#F8FAFC"/>
+                                <circle cx="3.2" cy="32.8" r="1.15" fill="#D49407"/><circle cx="3.2" cy="32.8" r="0.48" fill="#F8FAFC"/>
+                                <circle cx="32.8" cy="32.8" r="1.15" fill="#D49407"/><circle cx="32.8" cy="32.8" r="0.48" fill="#F8FAFC"/>
+                                <path stroke="#111827" d="M8 25 L14 12" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                <path stroke="#CA8A04" d="M14 12 H22" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                <path stroke="#C81E1E" d="M22 12 L28 25" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                <circle fill="#111827" cx="8" cy="25" r="4.1"/><circle fill="#F8FAFC" cx="8" cy="25" r="1.65"/>
+                                <circle fill="#CA8A04" cx="14" cy="12" r="4.1"/><circle fill="#F8FAFC" cx="14" cy="12" r="1.65"/>
+                                <circle fill="#CA8A04" cx="22" cy="12" r="4.1"/><circle fill="#F8FAFC" cx="22" cy="12" r="1.65"/>
+                                <circle fill="#C81E1E" cx="28" cy="25" r="4.2"/><circle fill="#F8FAFC" cx="28" cy="25" r="1.7"/>
+                            </svg>
+                        </div>
+                        <div class="pcb-face pcb-back">
+                            <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="3.2" cy="3.2" r="1.15" fill="#D49407"/><circle cx="3.2" cy="3.2" r="0.48" fill="#0B111C"/>
+                                <circle cx="32.8" cy="3.2" r="1.15" fill="#D49407"/><circle cx="32.8" cy="3.2" r="0.48" fill="#0B111C"/>
+                                <circle cx="3.2" cy="32.8" r="1.15" fill="#D49407"/><circle cx="3.2" cy="32.8" r="0.48" fill="#0B111C"/>
+                                <circle cx="32.8" cy="32.8" r="1.15" fill="#D49407"/><circle cx="32.8" cy="32.8" r="0.48" fill="#0B111C"/>
+                                <path stroke="#FFFFFF" d="M8 25 L14 12" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                <path stroke="#FFFFFF" d="M14 12 H18" fill="none" stroke-width="3.8" stroke-linecap="butt"/>
+                                <path stroke="#DC2626" d="M18 12 H22" fill="none" stroke-width="3.8" stroke-linecap="butt"/>
+                                <path stroke="#DC2626" d="M22 12 L28 25" fill="none" stroke-width="3.8" stroke-linecap="round"/>
+                                <circle fill="#FFFFFF" cx="8" cy="25" r="4.1"/><circle fill="#0B111C" cx="8" cy="25" r="1.65"/>
+                                <circle fill="#FFFFFF" cx="14" cy="12" r="4.1"/><circle fill="#0B111C" cx="14" cy="12" r="1.65"/>
+                                <circle fill="#DC2626" cx="22" cy="12" r="4.1"/><circle fill="#0B111C" cx="22" cy="12" r="1.65"/>
+                                <circle fill="#DC2626" cx="28" cy="25" r="4.2"/><circle fill="#0B111C" cx="28" cy="25" r="1.7"/>
+                            </svg>
+                        </div>
+                        <div class="pcb-edge pcb-edge-right"></div>
+                        <div class="pcb-edge pcb-edge-left"></div>
+                        <div class="pcb-edge pcb-edge-top"></div>
+                        <div class="pcb-edge pcb-edge-bottom"></div>
+                    </div>
+                </div>
                 <div class="left-brand">
                     <span class="d-name">DACH-PL</span>
                     <span class="d-eng">ENGINEERING</span>
