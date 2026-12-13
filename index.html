@@ -1459,8 +1459,27 @@
             let tweenEase = (t) => t;
             let lastPointerType = '';
 
-            const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-            const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+            const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+            // Steady slow spin (~6 s per 360° turn) with C1-smooth ease-out brake over final 120°
+            function startSteadyBrakeTween(totalDelta) {
+                const v = 62; // deg/s
+                const brakeDeg = Math.min(120, totalDelta * 0.45);
+                const steadyDeg = totalDelta - brakeDeg;
+                const tSteady = steadyDeg / v;
+                const tBrake = (2 * brakeDeg) / v;
+                const tTotal = tSteady + tBrake;
+                const steadyFrac = steadyDeg / totalDelta;
+                const tSplit = tSteady / tTotal;
+
+                const easeFn = (u) => {
+                    if (u <= tSplit) return (u / tSplit) * steadyFrac;
+                    const s = (u - tSplit) / (1 - tSplit);
+                    return steadyFrac + (1 - steadyFrac) * (2 * s - s * s);
+                };
+                startTween(angle + totalDelta, tTotal * 1000, easeFn);
+            }
 
             function targetModForLang(lang) {
                 return lang === 'pl' ? 180 : 0;
@@ -1500,8 +1519,8 @@
                     }
                     rafId = requestAnimationFrame(tick);
                 } else if (mode === 'spin') {
-                    // Smooth ramp-up to steady 115 deg/s continuous spin
-                    spinVel = Math.min(115, spinVel + 520 * dt);
+                    // Smooth ramp-up to calm, slow 60 deg/s continuous spin (~6 s per full 360° turn)
+                    spinVel = Math.min(60, spinVel + 240 * dt);
                     angle += spinVel * dt;
                     render(angle);
                     rafId = requestAnimationFrame(tick);
@@ -1532,8 +1551,8 @@
                 angle = targetModForLang(lang);
                 render(angle);
                 if (!reducedMotion.matches) {
-                    // 2 full rotations (720°) with smooth ease-out landing on current language's face
-                    startTween(angle + 720, 2800, easeOutCubic);
+                    // 1 slow full rotation (360°) with silky ease-out landing on active language's face
+                    startSteadyBrakeTween(360);
                 }
             }
 
@@ -1541,15 +1560,14 @@
                 const targetMod = targetModForLang(lang);
                 if (mode === 'spin') return; // while hovering, keep spinning; mouseleave settles on new lang
                 const curMod = ((angle % 360) + 360) % 360;
-                const delta = (targetMod - curMod + 360) % 360;
-                if (delta > 0) {
-                    startTween(angle + delta, 900, easeInOutCubic);
-                }
+                const baseDelta = (targetMod - curMod + 360) % 360;
+                // 1.5 slow rotations (180° + 360° = 540°) ending cleanly on the new language's face
+                startSteadyBrakeTween(baseDelta + 360);
             }
 
             function startHoverSpin() {
                 if (reducedMotion.matches) return;
-                spinVel = mode === 'spin' ? spinVel : 28;
+                spinVel = mode === 'spin' ? spinVel : 18;
                 lastTime = 0;
                 mode = 'spin';
                 if (rafId === null) rafId = requestAnimationFrame(tick);
@@ -1560,9 +1578,9 @@
                 const targetMod = targetModForLang(currentLang);
                 const curMod = ((angle % 360) + 360) % 360;
                 let delta = (targetMod - curMod + 360) % 360;
-                if (delta < 35) delta += 360;
-                const dur = Math.min(1800, Math.max(650, (delta / 115) * 1600));
-                startTween(angle + delta, dur, easeOutCubic);
+                if (delta < 25) delta += 360;
+                const dur = Math.min(2800, Math.max(850, (2 * delta / 60) * 1000));
+                startTween(angle + delta, dur, easeOutQuad);
             }
 
             function triggerSingleSpin() {
@@ -1570,8 +1588,8 @@
                 const targetMod = targetModForLang(currentLang);
                 const curMod = ((angle % 360) + 360) % 360;
                 let delta = (targetMod - curMod + 360) % 360;
-                if (delta < 180) delta += 360; // full single 360° spin back to current language's face
-                startTween(angle + delta, 1250, easeInOutCubic);
+                if (delta < 180) delta += 360; // full slow single 360° spin back to current language's face
+                startTween(angle + delta, 5200, easeInOutSine);
             }
 
             if (logoLink) {
