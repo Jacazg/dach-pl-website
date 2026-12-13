@@ -74,7 +74,7 @@
             gap: 13px;
         }
 
-        /* 3D Rotating PCB Logo (Pure CSS + Inline SVG, Styl C: 360° with 3D tilt) */
+        /* 3D Interactive PCB Logo (Pure CSS 3D + Inline SVG, synced with DE/PL) */
         .pcb-scene {
             --s: 48px;
             --t: 5.5px;
@@ -92,17 +92,8 @@
             height: var(--s);
             position: relative;
             transform-style: preserve-3d;
-            animation: pcb-spin-tilt 8.5s linear infinite;
-        }
-
-        .logo:hover .pcb-board {
-            animation-play-state: paused;
-        }
-
-        @keyframes pcb-spin-tilt {
-            0%   { transform: rotateX(16deg) rotateZ(-4deg) rotateY(0deg); }
-            50%  { transform: rotateX(12deg) rotateZ(4deg) rotateY(180deg); }
-            100% { transform: rotateX(16deg) rotateZ(-4deg) rotateY(360deg); }
+            transform: rotateX(10deg) rotateY(0deg);
+            will-change: transform;
         }
 
         .pcb-face {
@@ -184,13 +175,6 @@
 
         .pcb-edge-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
         .pcb-edge-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-
-        @media (prefers-reduced-motion: reduce) {
-            .pcb-board {
-                animation: none;
-                transform: rotateX(12deg) rotateY(0deg);
-            }
-        }
 
         .logo .left-brand {
             display: flex;
@@ -955,9 +939,9 @@
 
     <header>
         <div class="container nav-inner">
-            <a href="#" class="logo" aria-label="DACH-PL Engineering – Jacek Wiszniewski">
+            <a href="#" class="logo" id="logoLink" aria-label="DACH-PL Engineering – Jacek Wiszniewski">
                 <div class="pcb-scene" aria-hidden="true">
-                    <div class="pcb-board">
+                    <div class="pcb-board" id="pcbBoard">
                         <div class="pcb-face pcb-front">
                             <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="3.2" cy="3.2" r="1.15" fill="#D49407"/><circle cx="3.2" cy="3.2" r="0.48" fill="#F8FAFC"/>
@@ -1456,8 +1440,169 @@
 
         let currentLang = 'de';
 
-        function setLang(lang) {
+        // --- 3D PCB Logo Animation Controller (DE=0° white, PL=180° black) ---
+        const pcbController = (() => {
+            const board = document.getElementById('pcbBoard');
+            const logoLink = document.getElementById('logoLink');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+            let angle = 0;
+            let mode = 'idle'; // 'idle' | 'tween' | 'spin'
+            let rafId = null;
+            let lastTime = 0;
+            let spinVel = 0;
+            let tweenStart = null;
+            let tweenDur = 0;
+            let tweenFrom = 0;
+            let tweenTo = 0;
+            let tweenEase = (t) => t;
+            let lastPointerType = '';
+
+            const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+            const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+            function targetModForLang(lang) {
+                return lang === 'pl' ? 180 : 0;
+            }
+
+            function render(deg) {
+                if (!board) return;
+                const rad = (deg * Math.PI) / 180;
+                const rx = 10 + 6 * Math.abs(Math.sin(rad));
+                const rz = -4.5 * Math.sin(rad);
+                board.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) rotateY(${deg.toFixed(2)}deg)`;
+            }
+
+            function stopLoop() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            }
+
+            function tick(now) {
+                if (!lastTime) lastTime = now;
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                if (mode === 'tween') {
+                    if (tweenStart === null) tweenStart = now;
+                    const u = Math.min(1, Math.max(0, (now - tweenStart) / tweenDur));
+                    angle = tweenFrom + (tweenTo - tweenFrom) * tweenEase(u);
+                    render(angle);
+                    if (u >= 1) {
+                        angle = tweenTo;
+                        render(angle);
+                        mode = 'idle';
+                        rafId = null;
+                        return;
+                    }
+                    rafId = requestAnimationFrame(tick);
+                } else if (mode === 'spin') {
+                    // Smooth ramp-up to steady 115 deg/s continuous spin
+                    spinVel = Math.min(115, spinVel + 520 * dt);
+                    angle += spinVel * dt;
+                    render(angle);
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function startTween(toAngle, durationMs, easeFn) {
+                if (reducedMotion.matches) {
+                    stopLoop();
+                    mode = 'idle';
+                    angle = toAngle;
+                    render(angle);
+                    return;
+                }
+                tweenFrom = angle;
+                tweenTo = toAngle;
+                tweenDur = durationMs;
+                tweenEase = easeFn;
+                tweenStart = null;
+                lastTime = 0;
+                mode = 'tween';
+                if (rafId === null) rafId = requestAnimationFrame(tick);
+            }
+
+            function playIntro(lang) {
+                angle = targetModForLang(lang);
+                render(angle);
+                if (!reducedMotion.matches) {
+                    // 2 full rotations (720°) with smooth ease-out landing on current language's face
+                    startTween(angle + 720, 2800, easeOutCubic);
+                }
+            }
+
+            function flipToLang(lang) {
+                const targetMod = targetModForLang(lang);
+                if (mode === 'spin') return; // while hovering, keep spinning; mouseleave settles on new lang
+                const curMod = ((angle % 360) + 360) % 360;
+                const delta = (targetMod - curMod + 360) % 360;
+                if (delta > 0) {
+                    startTween(angle + delta, 900, easeInOutCubic);
+                }
+            }
+
+            function startHoverSpin() {
+                if (reducedMotion.matches) return;
+                spinVel = mode === 'spin' ? spinVel : 28;
+                lastTime = 0;
+                mode = 'spin';
+                if (rafId === null) rafId = requestAnimationFrame(tick);
+            }
+
+            function settleFromHover() {
+                if (mode !== 'spin') return;
+                const targetMod = targetModForLang(currentLang);
+                const curMod = ((angle % 360) + 360) % 360;
+                let delta = (targetMod - curMod + 360) % 360;
+                if (delta < 35) delta += 360;
+                const dur = Math.min(1800, Math.max(650, (delta / 115) * 1600));
+                startTween(angle + delta, dur, easeOutCubic);
+            }
+
+            function triggerSingleSpin() {
+                if (reducedMotion.matches || mode === 'spin') return;
+                const targetMod = targetModForLang(currentLang);
+                const curMod = ((angle % 360) + 360) % 360;
+                let delta = (targetMod - curMod + 360) % 360;
+                if (delta < 180) delta += 360; // full single 360° spin back to current language's face
+                startTween(angle + delta, 1250, easeInOutCubic);
+            }
+
+            if (logoLink) {
+                logoLink.addEventListener('pointerdown', (e) => {
+                    lastPointerType = e.pointerType || '';
+                });
+                logoLink.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                        startHoverSpin();
+                    }
+                });
+                logoLink.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                        settleFromHover();
+                    }
+                });
+                logoLink.addEventListener('click', (e) => {
+                    const isTouchInteraction = lastPointerType === 'touch' || !hoverCapable.matches;
+                    if (isTouchInteraction) {
+                        if (window.scrollY < 40) e.preventDefault();
+                        triggerSingleSpin();
+                    }
+                });
+            }
+
+            return { playIntro, flipToLang };
+        })();
+
+        function setLang(lang, isInit = false) {
             if (lang !== 'de' && lang !== 'pl') return;
+            const changed = lang !== currentLang;
             currentLang = lang;
             document.documentElement.lang = currentLang;
 
@@ -1475,6 +1620,10 @@
             document.querySelectorAll('.legal-pl-note').forEach(note => {
                 note.style.display = currentLang === 'pl' ? 'block' : 'none';
             });
+
+            if (!isInit && changed) {
+                pcbController.flipToLang(currentLang);
+            }
         }
 
         function toggleLang() {
@@ -1486,8 +1635,11 @@
         const browserLang = (navigator.language || '').toLowerCase();
 
         if (urlParams.get('lang') === 'pl' || (!urlParams.get('lang') && browserLang.startsWith('pl'))) {
-            setLang('pl');
+            setLang('pl', true);
         }
+
+        // Startowa animacja 2 pełnych obrotów (720°) z ease-out na właściwą stronę języka
+        pcbController.playIntro(currentLang);
 
         function toggleMobileMenu() {
             const nav = document.getElementById('mainNav');
