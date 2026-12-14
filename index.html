@@ -545,6 +545,95 @@
             color: var(--text-muted);
         }
 
+        /* Discreet Collapsible Qualifications & Certificates Accordion */
+        .cert-accordion {
+            margin-top: 24px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: border-color 0.2s ease;
+        }
+
+        .cert-accordion:hover,
+        .cert-accordion[open] {
+            border-color: #cbd5e1;
+        }
+
+        .cert-accordion summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 20px;
+            cursor: pointer;
+            user-select: none;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .cert-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .cert-accordion summary:hover,
+        .cert-accordion[open] summary {
+            color: var(--bg-dark);
+        }
+
+        .cert-accordion summary:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            border-radius: 7px;
+        }
+
+        .cert-acc-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            color: var(--text-muted);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .cert-accordion summary:hover .cert-acc-icon {
+            color: var(--bg-dark);
+        }
+
+        .cert-accordion[open] .cert-acc-icon {
+            transform: rotate(180deg);
+            color: var(--accent);
+        }
+
+        .cert-list {
+            list-style: none;
+            margin: 0;
+            padding: 14px 20px 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cert-list li {
+            position: relative;
+            padding: 5px 0 5px 18px;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+        }
+
+        .cert-list li::before {
+            content: "▪";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            top: 5px;
+        }
+
+        .cert-list li strong {
+            color: var(--bg-dark);
+            font-weight: 600;
+        }
+
         /* Process Steps */
         .steps {
             display: grid;
@@ -852,6 +941,23 @@
             .step {
                 padding: 20px;
             }
+            .cert-accordion {
+                margin-top: 16px;
+            }
+            .cert-accordion summary {
+                padding: 12px 16px;
+                font-size: 0.88rem;
+            }
+            .cert-list {
+                padding: 12px 16px 14px;
+            }
+            .cert-list li {
+                font-size: 0.86rem;
+                padding: 4px 0 4px 16px;
+            }
+            .cert-list li::before {
+                top: 4px;
+            }
             .steps {
                 grid-template-columns: 1fr;
             }
@@ -1149,6 +1255,21 @@
                     <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
                 </div>
             </div>
+
+            <details class="cert-accordion">
+                <summary>
+                    <span data-i18n="cert_toggle">Qualifikationen &amp; Fachzertifikate</span>
+                    <svg class="cert-acc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                </summary>
+                <ul class="cert-list">
+                    <li><strong data-i18n="cert1_lead">Dipl.-Ing. Elektrotechnik / M.Sc.</strong><span data-i18n="cert1_rest"> – Universität Zielona Góra (Vertiefung: Computersystemtechnik – Schwerpunkt: Embedded Systems &amp;&nbsp;Automatisierungstechnik)</span></li>
+                    <li><strong data-i18n="cert2_lead">TÜV NORD</strong><span data-i18n="cert2_rest"> – Functional Safety &amp; FMEDA (IEC 61508, ISO 13849, SN 29500)</span></li>
+                    <li><strong data-i18n="cert3_lead">imc ACADEMY</strong><span data-i18n="cert3_rest"> – imc STUDIO I–V (Messdatenerfassung DAQ &amp; End-of-Line-Prüfstandsautomatisierung)</span></li>
+                    <li><strong data-i18n="cert4_lead">ESD-Schutz (EPA) &amp; Produkthaftung</strong><span data-i18n="cert4_rest"> – Fachpraxis im Rahmen technischer EMS-Fertigungsaudits</span></li>
+                </ul>
+            </details>
         </div>
     </section>
 
@@ -1359,6 +1480,15 @@
                 f3_desc: "Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.",
                 f4_title: "100 % Ingenieur-Unabhängigkeit",
                 f4_desc: "Reine freiberufliche Ingenieurberatung (§\u00A018 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.",
+                cert_toggle: "Qualifikationen & Fachzertifikate",
+                cert1_lead: "Dipl.-Ing. Elektrotechnik / M.Sc.",
+                cert1_rest: " – Universität Zielona Góra (Vertiefung: Computersystemtechnik – Schwerpunkt: Embedded Systems &\u00A0Automatisierungstechnik)",
+                cert2_lead: "TÜV NORD",
+                cert2_rest: " – Functional Safety & FMEDA (IEC 61508, ISO 13849, SN 29500)",
+                cert3_lead: "imc ACADEMY",
+                cert3_rest: " – imc STUDIO I–V (Messdatenerfassung DAQ & End-of-Line-Prüfstandsautomatisierung)",
+                cert4_lead: "ESD-Schutz (EPA) & Produkthaftung",
+                cert4_rest: " – Fachpraxis im Rahmen technischer EMS-Fertigungsaudits",
                 meth_label: "Arbeitsweise",
                 meth_title: "Strukturierte Projektabwicklung in vier Phasen",
                 s1_badge: "PHASE 01",
@@ -1442,6 +1572,15 @@
                 f3_desc: "Udokumentowane doświadczenie projektowe w industrializacji produkcji elektroniki i układów napędowych między Niemcami a Polską.",
                 f4_title: "100 % niezależności inżynierskiej",
                 f4_desc: "Czyste doradztwo inżynieryjne w ramach wolnego zawodu (§\u00A018 EStG) – obiektywne, neutralne i ukierunkowane wyłącznie na cele techniczne.",
+                cert_toggle: "Kwalifikacje i certyfikaty techniczne",
+                cert1_lead: "Dipl.-Ing. Elektrotechnik / M.Sc.",
+                cert1_rest: " – Uniwersytet Zielonogórski (specjalność: Inżynieria Systemów Komputerowych – systemy wbudowane / Embedded Systems i\u00A0automatyka)",
+                cert2_lead: "TÜV NORD",
+                cert2_rest: " – Functional Safety i FMEDA (IEC 61508, ISO 13849, SN 29500)",
+                cert3_lead: "imc ACADEMY",
+                cert3_rest: " – imc STUDIO I–V (akwizycja danych pomiarowych DAQ i automatyzacja stanowisk testowych End-of-Line)",
+                cert4_lead: "Ochrona ESD (EPA) i Produkthaftung",
+                cert4_rest: " – praktyka inżynierska w audytach technicznych zakładów EMS",
                 meth_label: "Metodyka pracy",
                 meth_title: "Ustrukturyzowana realizacja projektów w\u00A0czterech fazach",
                 s1_badge: "FAZA 01",
