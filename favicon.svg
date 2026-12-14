@@ -20,27 +20,27 @@
     </linearGradient>
     <linearGradient id="fav-pl" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="30%" stop-color="#ffffff"/>
-      <stop offset="66%" stop-color="#dc2626"/>
+      <stop offset="44%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#dc2626"/>
       <stop offset="100%" stop-color="#b91c1c"/>
     </linearGradient>
   </defs>
-  <!-- Technical contour for high legibility on light & dark browser tabs -->
-  <path class="casing-stroke" d="M 10 55.5 H 16 L 43 28.5 H 57 L 84 55.5 H 90" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
-  <path class="casing-stroke" d="M 10 71.5 H 21.5 L 48.5 44.5 H 51.5 L 78.5 71.5 H 90" stroke-width="9.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
-  <circle class="casing-fill" cx="10" cy="55.5" r="7.2"/><circle class="casing-fill" cx="50" cy="28.5" r="7.2"/><circle class="casing-fill" cx="90" cy="55.5" r="7.2"/>
-  <circle class="casing-fill" cx="10" cy="71.5" r="7.2"/><circle class="casing-fill" cx="50" cy="44.5" r="7.2"/><circle class="casing-fill" cx="90" cy="71.5" r="7.2"/>
+  <!-- Technical contour for crisp legibility on light & dark browser tabs -->
+  <path class="casing-stroke" d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <path class="casing-stroke" d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" stroke-width="9.0" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <circle class="casing-fill" cx="8.5" cy="54.5" r="7.0"/><circle class="casing-fill" cx="50" cy="29.5" r="7.0"/><circle class="casing-fill" cx="91.5" cy="54.5" r="7.0"/>
+  <circle class="casing-fill" cx="8.5" cy="70.5" r="7.0"/><circle class="casing-fill" cx="50" cy="45.5" r="7.0"/><circle class="casing-fill" cx="91.5" cy="70.5" r="7.0"/>
   <!-- Top trace (DE): Black -> Red -> Gold -->
-  <path d="M 10 55.5 H 16 L 43 28.5 H 57 L 84 55.5 H 90" fill="none" stroke="url(#fav-de)" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
-  <circle cx="10" cy="55.5" r="5.9" fill="url(#fav-de)"/><circle cx="50" cy="28.5" r="5.9" fill="url(#fav-de)"/><circle cx="90" cy="55.5" r="5.9" fill="url(#fav-de)"/>
-  <!-- Bottom trace (PL): White -> Red -->
-  <path d="M 10 71.5 H 21.5 L 48.5 44.5 H 51.5 L 78.5 71.5 H 90" fill="none" stroke="url(#fav-pl)" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
-  <circle cx="10" cy="71.5" r="5.9" fill="url(#fav-pl)"/><circle cx="50" cy="44.5" r="5.9" fill="url(#fav-pl)"/><circle cx="90" cy="71.5" r="5.9" fill="url(#fav-pl)"/>
+  <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="url(#fav-de)" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <circle cx="8.5" cy="54.5" r="5.8" fill="url(#fav-de)"/><circle cx="50" cy="29.5" r="5.8" fill="url(#fav-de)"/><circle cx="91.5" cy="54.5" r="5.8" fill="url(#fav-de)"/>
+  <!-- Bottom trace (PL): Crisp White -> Red (narrow 44-56% transition) -->
+  <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="url(#fav-pl)" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+  <circle cx="8.5" cy="70.5" r="5.8" fill="url(#fav-pl)"/><circle cx="50" cy="45.5" r="5.8" fill="url(#fav-pl)"/><circle cx="91.5" cy="70.5" r="5.8" fill="url(#fav-pl)"/>
   <!-- Drill holes -->
-  <circle class="hole" cx="10" cy="55.5" r="2.4" stroke-width="0.7"/>
-  <circle class="hole" cx="50" cy="28.5" r="2.4" stroke-width="0.7"/>
-  <circle class="hole" cx="90" cy="55.5" r="2.4" stroke-width="0.7"/>
-  <circle class="hole" cx="10" cy="71.5" r="2.4" stroke-width="0.7"/>
-  <circle class="hole" cx="50" cy="44.5" r="2.4" stroke-width="0.7"/>
-  <circle class="hole" cx="90" cy="71.5" r="2.4" stroke-width="0.7"/>
+  <circle class="hole" cx="8.5" cy="54.5" r="2.4" stroke-width="0.95"/>
+  <circle class="hole" cx="50" cy="29.5" r="2.4" stroke-width="0.95"/>
+  <circle class="hole" cx="91.5" cy="54.5" r="2.4" stroke-width="0.95"/>
+  <circle class="hole" cx="8.5" cy="70.5" r="2.4" stroke-width="0.95"/>
+  <circle class="hole" cx="50" cy="45.5" r="2.4" stroke-width="0.95"/>
+  <circle class="hole" cx="91.5" cy="70.5" r="2.4" stroke-width="0.95"/>
 </svg>
