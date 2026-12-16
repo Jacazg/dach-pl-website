@@ -43,17 +43,27 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            padding-top: 76px;
         }
 
         /* Navigation */
         header {
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 200;
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
+            transition: background-color 0.28s var(--ease-out),
+                        box-shadow 0.28s var(--ease-out);
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 8px 24px -18px rgba(24, 24, 27, 0.22);
         }
 
         .container {
@@ -68,6 +78,11 @@
             align-items: center;
             height: 76px;
             gap: 16px;
+            transition: height 0.28s var(--ease-out);
+        }
+
+        header.scrolled .nav-inner {
+            height: 58px;
         }
 
         .logo {
@@ -76,6 +91,12 @@
             align-items: center;
             gap: 12px;
             flex-shrink: 0;
+            transform-origin: left center;
+            transition: transform 0.28s var(--ease-out);
+        }
+
+        header.scrolled .logo {
+            transform: scale(0.90);
         }
 
         .pcb-scene {
@@ -223,6 +244,12 @@
             align-items: center;
             gap: 18px;
             flex-shrink: 0;
+            transform-origin: right center;
+            transition: transform 0.28s var(--ease-out);
+        }
+
+        header.scrolled .header-actions {
+            transform: scale(0.92);
         }
 
         .back-link {
@@ -466,8 +493,10 @@
         }
 
         @media (max-width: 768px) {
+            body { padding-top: 68px; }
             .container { padding: 0 16px; }
             .nav-inner { height: 68px; gap: 8px; }
+            header.scrolled .nav-inner { height: 52px; }
             .logo { gap: 7px; }
             .pcb-scene { --s: 34px; --t: 4px; }
             .logo .d-name { font-size: 0.9rem; }
@@ -929,6 +958,21 @@
         }
 
         pcbController.playIntro(currentLang);
+
+        const siteHeader = document.getElementById('siteHeader');
+        let scrollTicking = false;
+        function syncHeaderOnScroll() {
+            if (!siteHeader) return;
+            siteHeader.classList.toggle('scrolled', window.scrollY > 24);
+            scrollTicking = false;
+        }
+        window.addEventListener('scroll', () => {
+            if (!scrollTicking) {
+                requestAnimationFrame(syncHeaderOnScroll);
+                scrollTicking = true;
+            }
+        }, { passive: true });
+        syncHeaderOnScroll();
     </script>
 </body>
 </html>
