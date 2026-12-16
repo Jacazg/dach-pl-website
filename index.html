@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DACH-PL Engineering | Jacek Wiszniewski | System- & Test-Engineering</title>
+    <title>DACH-PL Engineering | Jacek Wiszniewski | System- &amp; Test-Engineering</title>
     <meta name="description" content="Unabhängiges Ingenieurbüro für Elektronik-, System- & Test-Engineering, technische Lieferantenevaluierung und Industrialisierung DACH–Polen. Standort Leinfelden-Echterdingen.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2b">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2b">
@@ -11,25 +11,70 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2b">
     <style>
         :root {
+            
             --bg-primary: #ffffff;
-            --bg-secondary: #f9fafb;
-            --bg-dark: #111827;
-            --bg-dark-2: #1c2432;
-            --footer-bg: #090d16;
-            --text-main: #1f2937;
-            --text-muted: #4b5563;
-            --text-light: #f1f5f9;
-            --accent: #c81e1e;
-            --accent-hover: #991b1b;
-            --accent-on-dark: #facc15;
-            --hero-border: #ca8a04;
+            --bg-secondary: #f4f4f5;
+            --bg-hero: linear-gradient(180deg, #f4f4f5 0%, #fafafa 100%);
+            --hero-text: #18181b;
+            --hero-muted: #52525b;
+            --hero-border: #18181b;
+            --usp-bg: #ffffff;
+            --usp-border: #e4e4e7;
+            --usp-bar: #991b1b;
+            --usp-title: #18181b;
+            --usp-sub: #52525b;
+            --hero-tag-color: #52525b;
+            --btn-outline-border: #d4d4d8;
+            --btn-outline-text: #18181b;
+            --btn-outline-hover-bg: #e4e4e7;
+            --bg-dark: #18181b;
+            --bg-dark-2: #27272a;
+            --footer-bg: #09090b;
+            --footer-text: #a1a1aa;
+            --footer-link: #d4d4d8;
+            --footer-border: #27272a;
+            --text-main: #27272a;
+            --text-muted: #52525b;
+            --text-light: #fafafa;
+            --accent: #991b1b;
+            --accent-hover: #7f1d1d;
+            --accent-on-dark: #e4e4e7;
+            --step-bar-color: #d4d4d8;
+            --step-badge-bg: #e4e4e7;
+            --step-badge-text: #18181b;
+            --tom-bg: #ffffff;
+            --tom-border: #d4d4d8;
+            --tom-bar: #18181b;
+            --tom-title: #18181b;
+            --tom-text: #52525b;
+            --tom-btn2-bg: #f4f4f5;
+            --tom-btn2-border: #d4d4d8;
+            --tom-btn2-text: #18181b;
+            --contact-sec-bg: #ffffff;
+            --contact-sec-pad: 80px 0;
+            --contact-bg: #18181b;
+            --contact-text: #fafafa;
+            --contact-muted: #d4d4d8;
+            --contact-border: 1px solid #27272a;
+            --contact-left-bar: none;
+            --contact-card-bg: rgba(255, 255, 255, 0.04);
+            --contact-card-border: #3f3f46;
+            --contact-label: #a1a1aa;
+            --contact-val: #ffffff;
+            --legal-bg: #27272a;
+            --legal-text: #e4e4e7;
+            --legal-title: #ffffff;
+            --legal-h4: #e4e4e7;
             --tint-hover: #fef2f2;
-            --note-bg: rgba(202, 138, 4, 0.18);
-            --note-text: #fef08a;
-            --border: #e5e7eb;
-            --border-dark: #1f2937;
+            --border: #e4e4e7;
+            --border-dark: #27272a;
+            --card-radius: 2px;
+        
+            --note-bg: rgba(255, 255, 255, 0.06);
+            --note-text: #e2e8f0;
             --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         * {
@@ -46,13 +91,18 @@
             line-height: 1.6;
         }
 
+        body {
+            overflow-x: hidden;
+        }
+
         /* Navigation */
         header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(8px);
+            z-index: 200;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border);
         }
 
@@ -67,20 +117,20 @@
             justify-content: space-between;
             align-items: center;
             height: 76px;
+            gap: 16px;
         }
 
-        /* Propozycja 3: Lockup 3D PCB Logo + DACH-PL / ENGINEERING | Jacek Wiszniewski */
         .logo {
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 13px;
+            gap: 12px;
+            flex-shrink: 0;
         }
 
-        /* 3D Interactive PCB Logo (Pure CSS 3D + Inline SVG, synced with DE/PL) */
         .pcb-scene {
-            --s: 48px;
-            --t: 5.5px;
+            --s: 46px;
+            --t: 5.2px;
             width: var(--s);
             height: var(--s);
             perspective: calc(var(--s) * 5.2);
@@ -186,7 +236,7 @@
         }
 
         .logo .d-name {
-            font-size: 1.22rem;
+            font-size: 1.18rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             color: var(--bg-dark);
@@ -194,100 +244,297 @@
 
         .logo .d-eng {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             font-weight: 700;
             letter-spacing: 0.14em;
-            color: #c81e1e;
+            color: var(--accent);
             margin-top: 2px;
         }
 
         .logo .divider {
             width: 1px;
-            height: 28px;
+            height: 26px;
             background: #cbd5e1;
-            margin: 0 4px;
+            margin: 0 2px;
         }
 
         .logo .right-person {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: #334155;
             letter-spacing: -0.01em;
+            white-space: nowrap;
         }
 
-        nav ul {
+        /* Desktop Navigation */
+        .desktop-nav {
             display: flex;
             list-style: none;
             gap: 22px;
             align-items: center;
         }
 
-        nav a {
+        .desktop-nav a {
+            position: relative;
             text-decoration: none;
-            color: var(--text-main);
-            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-size: 0.93rem;
             font-weight: 500;
-            transition: color 0.2s;
+            padding: 6px 0;
+            white-space: nowrap;
+            transition: color 0.18s ease;
         }
 
-        nav a:hover {
-            color: var(--accent);
+        .desktop-nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 1.5px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.22s var(--ease-out);
         }
 
-        .lang-switch {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            font-weight: 700;
-            border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 4px;
+        .desktop-nav a:hover {
             color: var(--bg-dark);
-            cursor: pointer;
-            background: var(--bg-secondary);
-            transition: all 0.2s;
         }
 
-        .lang-switch:hover {
-            border-color: var(--accent);
-            color: var(--accent);
+        .desktop-nav a:hover::after {
+            transform: scaleX(1);
         }
 
-        .mobile-controls {
-            display: none;
+        /* Header Right: Frameless DE / PL Toggle + Modern 3-Line Burger */
+        .header-actions {
+            display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            min-height: 36px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 600;
+            letter-spacing: inherit;
+            color: #94a3b8;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.18s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--bg-dark);
+        }
+
+        .lang-btn.active {
+            color: var(--bg-dark);
+            font-weight: 700;
+        }
+
+        .lang-btn.active::after {
+            content: "";
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            bottom: 4px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .lang-sep {
+            color: #cbd5e1;
+            font-weight: 500;
+            pointer-events: none;
         }
 
         .menu-toggle {
-            display: inline-flex;
+            display: none;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 32px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: var(--bg-secondary);
-            color: var(--bg-dark);
+            width: 42px;
+            height: 42px;
+            margin-right: -8px;
+            background: transparent;
+            border: none;
             cursor: pointer;
-            transition: all 0.2s;
+            padding: 0;
         }
 
-        .menu-toggle:hover {
-            border-color: var(--accent);
+        .menu-lines {
+            width: 24px;
+            height: 16px;
+            position: relative;
+            display: block;
+        }
+
+        .menu-lines span {
+            position: absolute;
+            right: 0;
+            height: 1.75px;
+            background-color: var(--bg-dark);
+            transition: transform 0.28s var(--ease-out),
+                        opacity 0.2s ease,
+                        width 0.24s var(--ease-out),
+                        background-color 0.2s ease;
+        }
+
+        .menu-lines span:nth-child(1) { top: 0; width: 24px; }
+        .menu-lines span:nth-child(2) { top: 7px; width: 17px; }
+        .menu-lines span:nth-child(3) { top: 14px; width: 24px; }
+
+        .menu-toggle:hover .menu-lines span:nth-child(2) {
+            width: 24px;
+            background-color: var(--accent);
+        }
+
+        header.menu-open .menu-lines span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+            width: 22px;
+        }
+        header.menu-open .menu-lines span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(10px);
+        }
+        header.menu-open .menu-lines span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+            width: 22px;
+        }
+
+        /* Modern Slide-Out Mobile Drawer */
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 190;
+            pointer-events: none;
+            visibility: hidden;
+            transition: visibility 0.32s var(--ease-out);
+        }
+
+        .mobile-drawer.open {
+            pointer-events: auto;
+            visibility: visible;
+        }
+
+        .mobile-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.32);
+            opacity: 0;
+            transition: opacity 0.28s var(--ease-out);
+        }
+
+        .mobile-drawer.open .mobile-backdrop {
+            opacity: 1;
+        }
+
+        .mobile-panel {
+            position: relative;
+            z-index: 1;
+            margin-top: 76px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 24px 44px -20px rgba(15, 23, 42, 0.25);
+            transform: translateY(-16px);
+            clip-path: inset(0 0 100% 0);
+            opacity: 0;
+            transition: transform 0.34s var(--ease-out),
+                        clip-path 0.34s var(--ease-out),
+                        opacity 0.24s ease;
+        }
+
+        .mobile-drawer.open .mobile-panel {
+            transform: translateY(0);
+            clip-path: inset(0 0 0 0);
+            opacity: 1;
+        }
+
+        .mobile-nav-list {
+            list-style: none;
+            padding: 8px 24px 20px;
+        }
+
+        .mobile-nav-list li {
+            border-bottom: 1px solid var(--border);
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+        }
+
+        .mobile-nav-list li:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-drawer.open .mobile-nav-list li {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-drawer.open .mobile-nav-list li:nth-child(1) { transition-delay: 0.04s; }
+        .mobile-drawer.open .mobile-nav-list li:nth-child(2) { transition-delay: 0.08s; }
+        .mobile-drawer.open .mobile-nav-list li:nth-child(3) { transition-delay: 0.12s; }
+        .mobile-drawer.open .mobile-nav-list li:nth-child(4) { transition-delay: 0.16s; }
+        .mobile-drawer.open .mobile-nav-list li:nth-child(5) { transition-delay: 0.20s; }
+
+        .mobile-nav-list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            text-decoration: none;
+            color: var(--bg-dark);
+            font-size: 1.02rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            transition: color 0.18s ease, transform 0.18s var(--ease-out);
+        }
+
+        .mobile-nav-list a:hover {
             color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .mobile-nav-idx {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--accent);
+            font-variant-numeric: tabular-nums;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
-            color: var(--text-light);
+            background: var(--bg-hero);
+            color: var(--hero-text);
             padding: 0 0 72px;
-            border-bottom: 4px solid var(--hero-border);
+            border-bottom: 3px solid var(--hero-border);
         }
 
         .hero-usp {
-            background: rgba(9, 13, 22, 0.82);
-            border-bottom: 1px solid rgba(250, 204, 21, 0.30);
+            background: var(--usp-bg);
+            border-bottom: 1px solid var(--usp-border);
             padding: 20px 0;
         }
 
@@ -302,9 +549,9 @@
             left: 0;
             top: 2px;
             bottom: 2px;
-            width: 4px;
+            width: 3px;
             border-radius: 2px;
-            background: linear-gradient(180deg, var(--hero-border) 0%, #ffffff 50%, var(--accent) 100%);
+            background: var(--usp-bar);
         }
 
         .hero-usp-title {
@@ -313,7 +560,7 @@
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.24;
-            color: #ffffff;
+            color: var(--usp-title);
             margin-bottom: 5px;
             text-wrap: balance;
         }
@@ -323,7 +570,7 @@
             font-size: clamp(0.92rem, 1.15vw, 1.02rem);
             font-weight: 400;
             line-height: 1.48;
-            color: #cbd5e1;
+            color: var(--usp-sub);
         }
 
         .hero-body {
@@ -333,7 +580,8 @@
         .hero-tag {
             font-family: var(--font-mono);
             font-size: 0.82rem;
-            color: var(--accent-on-dark);
+            font-weight: 600;
+            color: var(--hero-tag-color);
             text-transform: uppercase;
             letter-spacing: 0.08em;
             margin-bottom: 14px;
@@ -352,7 +600,7 @@
 
         .hero p {
             font-size: 1.06rem;
-            color: #cbd5e1;
+            color: var(--hero-muted);
             max-width: 100%;
             margin-bottom: 32px;
         }
@@ -366,7 +614,7 @@
         .btn {
             display: inline-block;
             padding: 14px 28px;
-            border-radius: 6px;
+            border-radius: var(--card-radius);
             font-weight: 600;
             font-size: 0.95rem;
             text-decoration: none;
@@ -383,13 +631,13 @@
         }
 
         .btn-outline {
-            border: 1px solid #475569;
-            color: #f8fafc;
+            border: 1px solid var(--btn-outline-border);
+            color: var(--btn-outline-text);
         }
 
         .btn-outline:hover {
-            border-color: #94a3b8;
-            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent);
+            background: var(--btn-outline-hover-bg);
         }
 
         .btn-outline-dark {
@@ -457,14 +705,14 @@
         .card {
             background: var(--bg-primary);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--card-radius);
             padding: 32px;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
             border-color: #94a3b8;
-            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.10);
+            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.09);
         }
 
         .card-num {
@@ -526,14 +774,14 @@
             border-top: 1px solid var(--border);
             border-right: 1px solid var(--border);
             border-bottom: 1px solid var(--border);
-            border-radius: 0 8px 8px 0;
+            border-radius: 0 var(--card-radius) var(--card-radius) 0;
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .fact-box:hover {
             border-color: #94a3b8;
             border-left-color: var(--accent);
-            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.10);
+            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.09);
         }
 
         .fact-box strong {
@@ -551,15 +799,15 @@
         /* Discreet Collapsible Qualifications & Certificates Accordion */
         .cert-accordion {
             margin-top: 24px;
-            background: var(--bg-secondary);
+            background: var(--bg-primary);
             border: 1px solid var(--border);
-            border-radius: 8px;
+            border-radius: var(--card-radius);
             transition: border-color 0.2s ease;
         }
 
         .cert-accordion:hover,
         .cert-accordion[open] {
-            border-color: #cbd5e1;
+            border-color: #94a3b8;
         }
 
         .cert-accordion summary {
@@ -586,22 +834,12 @@
             color: var(--bg-dark);
         }
 
-        .cert-accordion summary:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: -2px;
-            border-radius: 7px;
-        }
-
         .cert-acc-icon {
             width: 16px;
             height: 16px;
             flex-shrink: 0;
             color: var(--text-muted);
             transition: transform 0.2s ease, color 0.2s ease;
-        }
-
-        .cert-accordion summary:hover .cert-acc-icon {
-            color: var(--bg-dark);
         }
 
         .cert-accordion[open] .cert-acc-icon {
@@ -647,7 +885,7 @@
         .step {
             padding: 24px;
             background: var(--bg-secondary);
-            border-radius: 8px;
+            border-radius: var(--card-radius);
             border: 1px solid var(--border);
             position: relative;
             overflow: hidden;
@@ -660,24 +898,24 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 3px;
-            background: var(--hero-border);
+            height: 2px;
+            background: var(--step-bar-color);
         }
 
         .step:hover {
             border-color: #94a3b8;
-            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.10);
+            box-shadow: 0 10px 24px -10px rgba(17, 24, 39, 0.09);
         }
 
         .step-badge {
             display: inline-block;
-            background: var(--bg-dark);
-            color: var(--accent-on-dark);
+            background: var(--step-badge-bg);
+            color: var(--step-badge-text);
             font-family: var(--font-mono);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             padding: 3px 10px;
-            border-radius: 4px;
+            border-radius: 3px;
             margin-bottom: 12px;
         }
 
@@ -695,11 +933,11 @@
         /* TOM Download Bar */
         .tom-box {
             margin-top: 28px;
-            background: var(--bg-dark);
-            color: var(--text-light);
-            border: 1px solid #243247;
-            border-left: 4px solid var(--hero-border);
-            border-radius: 0 8px 8px 0;
+            background: var(--tom-bg);
+            color: var(--tom-text);
+            border: 1px solid var(--tom-border);
+            border-left: 3px solid var(--tom-bar);
+            border-radius: 0 var(--card-radius) var(--card-radius) 0;
             padding: 24px 28px;
             display: flex;
             justify-content: space-between;
@@ -711,25 +949,24 @@
         .tom-box-text strong {
             display: block;
             font-size: 1.05rem;
-            color: #ffffff;
+            color: var(--tom-title);
             margin-bottom: 4px;
         }
 
         .tom-box-text span {
             font-size: 0.9rem;
-            color: #cbd5e1;
+            color: var(--tom-text);
         }
 
         .tom-box .btn-outline-dark {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: #64748b;
-            color: #f8fafc;
+            background: var(--tom-btn2-bg);
+            border-color: var(--tom-btn2-border);
+            color: var(--tom-btn2-text);
         }
 
         .tom-box .btn-outline-dark:hover {
-            border-color: var(--accent-on-dark);
-            color: var(--accent-on-dark);
-            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--accent);
+            color: var(--accent);
         }
 
         .tom-actions {
@@ -744,10 +981,17 @@
         }
 
         /* Contact Box */
+        #kontakt {
+            background: var(--contact-sec-bg);
+            padding: var(--contact-sec-pad);
+        }
+
         .contact-panel {
-            background: var(--bg-dark);
-            color: var(--text-light);
-            border-radius: 10px;
+            background: var(--contact-bg);
+            color: var(--contact-text);
+            border: var(--contact-border);
+            border-left: var(--contact-left-bar);
+            border-radius: var(--card-radius);
             padding: 48px;
             display: grid;
             grid-template-columns: 1.5fr 1fr;
@@ -755,22 +999,28 @@
             align-items: center;
         }
 
+        #kontakt[data-fullbleed] .contact-panel {
+            padding: 0;
+        }
+
         .contact-panel h2 {
             font-size: 1.85rem;
             margin-bottom: 14px;
+            color: var(--contact-text);
         }
 
         .contact-panel p {
-            color: #cbd5e1;
+            color: var(--contact-muted);
             margin-bottom: 24px;
         }
 
         .contact-details {
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--contact-card-bg);
             padding: 24px;
-            border-radius: 8px;
-            border: 1px solid #334155;
+            border-radius: var(--card-radius);
+            border: 1px solid var(--contact-card-border);
             font-size: 0.95rem;
+            color: var(--contact-val);
         }
 
         .contact-details div {
@@ -782,15 +1032,16 @@
         }
 
         .contact-details strong {
-            color: var(--accent-on-dark);
+            color: var(--contact-label);
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-family: var(--font-mono);
             text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
         .contact-details a {
-            color: #ffffff;
+            color: var(--contact-val);
             text-decoration: none;
         }
 
@@ -801,10 +1052,10 @@
         /* Footer & Legal */
         footer {
             background: var(--footer-bg);
-            color: #94a3b8;
+            color: var(--footer-text);
             padding: 40px 0;
             font-size: 0.85rem;
-            border-top: 1px solid var(--border-dark);
+            border-top: 1px solid var(--footer-border);
         }
 
         .footer-top {
@@ -814,68 +1065,32 @@
             flex-wrap: wrap;
             gap: 16px;
             padding-bottom: 24px;
-            border-bottom: 1px solid var(--border-dark);
+            border-bottom: 1px solid var(--footer-border);
         }
 
-        .legal-links button {
-            background: none;
-            border: none;
-            color: #cbd5e1;
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .legal-links a {
+            color: var(--footer-link);
             font-size: 0.85rem;
-            cursor: pointer;
-            margin-left: 20px;
             text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.18s ease;
         }
 
-        .legal-links button:hover {
-            color: var(--accent-on-dark);
-        }
-
-        .legal-box {
-            display: none;
-            margin-top: 24px;
-            padding: 24px;
-            background: var(--bg-dark-2);
-            color: #e2e8f0;
-            border-radius: 6px;
-            line-height: 1.6;
-        }
-
-        .legal-box.active {
-            display: block;
-        }
-
-        .legal-box h3 {
+        .legal-links a:hover {
             color: #ffffff;
-            margin-bottom: 12px;
-            font-size: 1.1rem;
-        }
-
-        .legal-box h4 {
-            color: var(--accent-on-dark);
-            margin: 14px 0 6px;
-            font-size: 0.95rem;
-        }
-
-        .legal-pl-note {
-            display: none;
-            background: var(--note-bg);
-            border-left: 3px solid var(--accent-on-dark);
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            font-size: 0.85rem;
-            color: var(--note-text);
-        }
-
-        .mobile-lang {
-            display: none;
         }
 
         @media (max-width: 1024px) {
-            nav ul {
+            .desktop-nav {
                 gap: 16px;
             }
-            nav a {
+            .desktop-nav a {
                 font-size: 0.88rem;
             }
             .steps {
@@ -883,45 +1098,15 @@
             }
         }
 
-        @media (max-width: 900px) {
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0;
-                padding: 8px 24px 16px;
-            }
-            nav.open ul {
-                display: flex;
-            }
-            nav ul li {
-                border-bottom: 1px solid var(--border);
-            }
-            nav ul li:nth-last-child(2) {
-                border-bottom: none;
-            }
-            nav ul li:last-child {
+        @media (max-width: 920px) {
+            .desktop-nav {
                 display: none;
             }
-            nav a {
+            .menu-toggle {
+                display: inline-flex;
+            }
+            .mobile-drawer {
                 display: block;
-                padding: 12px 0;
-                font-size: 0.98rem;
-            }
-            .mobile-controls {
-                display: flex;
-            }
-            .mobile-lang {
-                display: inline-block;
-                padding: 4px 10px;
-                height: 32px;
             }
         }
 
@@ -967,8 +1152,12 @@
             .container {
                 padding: 0 16px;
             }
-            nav ul {
-                padding: 8px 16px 16px;
+            .nav-inner {
+                height: 68px;
+                gap: 8px;
+            }
+            .mobile-panel {
+                margin-top: 68px;
             }
             .tom-box {
                 padding: 20px;
@@ -983,26 +1172,32 @@
                 font-size: 0.86rem;
             }
             .logo {
-                gap: 8px;
+                gap: 7px;
             }
             .pcb-scene {
-                --s: 36px;
-                --t: 4.2px;
+                --s: 34px;
+                --t: 4px;
             }
             .logo .d-name {
-                font-size: 0.92rem;
+                font-size: 0.9rem;
             }
             .logo .d-eng {
-                font-size: 0.52rem;
+                font-size: 0.50rem;
                 letter-spacing: 0.08em;
             }
             .logo .divider {
-                height: 20px;
+                height: 18px;
                 margin: 0 1px;
             }
             .logo .right-person {
-                font-size: 0.74rem;
-                white-space: nowrap;
+                font-size: 0.70rem;
+            }
+            .header-actions {
+                gap: 6px;
+            }
+            .lang-toggle {
+                font-size: 0.76rem;
+                gap: 4px;
             }
             .contact-panel {
                 grid-template-columns: 1fr;
@@ -1046,7 +1241,7 @@
 </head>
 <body>
 
-    <header>
+    <header id="siteHeader">
         <div class="container nav-inner">
             <a href="#" class="logo" id="logoLink" aria-label="DACH-PL Engineering – Jacek Wiszniewski">
                 <div class="pcb-scene" aria-hidden="true">
@@ -1140,28 +1335,46 @@
                 <div class="divider"></div>
                 <div class="right-person">Jacek Wiszniewski</div>
             </a>
-            <nav id="mainNav" aria-label="Hauptnavigation">
-                <ul>
-                    <li><a href="#leistungen" data-i18n="nav_services" onclick="closeMobileMenu()">Leistungen</a></li>
-                    <li><a href="#profil" data-i18n="nav_profile" onclick="closeMobileMenu()">Kompetenzprofil</a></li>
-                    <li><a href="#methodik" data-i18n="nav_method" onclick="closeMobileMenu()">Methodik</a></li>
-                    <li><a href="#sicherheit" data-i18n="nav_security" onclick="closeMobileMenu()">Informationssicherheit</a></li>
-                    <li><a href="#kontakt" data-i18n="nav_contact" onclick="closeMobileMenu()">Kontakt</a></li>
-                    <li><button class="lang-switch" onclick="toggleLang()" id="langBtn">PL</button></li>
+
+            <nav aria-label="Hauptnavigation">
+                <ul class="desktop-nav">
+                    <li><a href="#leistungen" data-i18n="nav_services">Leistungen</a></li>
+                    <li><a href="#profil" data-i18n="nav_profile">Kompetenzprofil</a></li>
+                    <li><a href="#methodik" data-i18n="nav_method">Methodik</a></li>
+                    <li><a href="#sicherheit" data-i18n="nav_security">Informationssicherheit</a></li>
+                    <li><a href="#kontakt" data-i18n="nav_contact">Kontakt</a></li>
                 </ul>
             </nav>
-            <div class="mobile-controls">
-                <button class="lang-switch mobile-lang" onclick="toggleLang()" id="langBtnMobile">PL</button>
-                <button class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                        <line x1="3" y1="6" x2="21" y2="6"/>
-                        <line x1="3" y1="12" x2="21" y2="12"/>
-                        <line x1="3" y1="18" x2="21" y2="18"/>
-                    </svg>
+
+            <div class="header-actions">
+                <div class="lang-toggle" role="group" aria-label="Sprache wechseln">
+                    <button type="button" class="lang-btn active" id="langDeBtn" onclick="setLang('de')" aria-pressed="true">DE</button>
+                    <span class="lang-sep" aria-hidden="true">/</span>
+                    <button type="button" class="lang-btn" id="langPlBtn" onclick="setLang('pl')" aria-pressed="false">PL</button>
+                </div>
+                <button type="button" class="menu-toggle" id="menuToggleBtn" onclick="toggleMobileMenu()" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileDrawer">
+                    <span class="menu-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
                 </button>
             </div>
         </div>
     </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="mobile-backdrop" onclick="closeMobileMenu()"></div>
+        <nav class="mobile-panel" aria-label="Mobile Navigation">
+            <ul class="mobile-nav-list">
+                <li><a href="#leistungen" onclick="closeMobileMenu()"><span data-i18n="nav_services">Leistungen</span><span class="mobile-nav-idx">01</span></a></li>
+                <li><a href="#profil" onclick="closeMobileMenu()"><span data-i18n="nav_profile">Kompetenzprofil</span><span class="mobile-nav-idx">02</span></a></li>
+                <li><a href="#methodik" onclick="closeMobileMenu()"><span data-i18n="nav_method">Methodik</span><span class="mobile-nav-idx">03</span></a></li>
+                <li><a href="#sicherheit" onclick="closeMobileMenu()"><span data-i18n="nav_security">Informationssicherheit</span><span class="mobile-nav-idx">04</span></a></li>
+                <li><a href="#kontakt" onclick="closeMobileMenu()"><span data-i18n="nav_contact">Kontakt</span><span class="mobile-nav-idx">05</span></a></li>
+            </ul>
+        </nav>
+    </div>
 
     <section class="hero">
         <div class="hero-usp">
@@ -1192,38 +1405,38 @@
 
             <div class="grid-3">
                 <div class="card">
-                    <span class="card-num">R&D & TESTING</span>
-                    <h3 data-i18n="c1_title">System- & Test-Engineering</h3>
+                    <span class="card-num">R&amp;D &amp; TESTING</span>
+                    <h3 data-i18n="c1_title">System- &amp; Test-Engineering</h3>
                     <p data-i18n="c1_desc">Durchgängige Ingenieurunterstützung entlang des V-Modells – von der System- und Elektronikentwicklung bis zur Serienabsicherung.</p>
                     <ul>
-                        <li data-i18n="c1_l1">Elektronikentwicklung & Systemintegration (linke & rechte V-Modell-Seite)</li>
-                        <li data-i18n="c1_l2">Testkonzepte & End-of-Line (EoL) Prüfstandskonzeption</li>
-                        <li data-i18n="c1_l3">HIL / SIL Integration & Systemvalidierung</li>
+                        <li data-i18n="c1_l1">Elektronikentwicklung &amp; Systemintegration (linke &amp; rechte V-Modell-Seite)</li>
+                        <li data-i18n="c1_l2">Testkonzepte &amp; End-of-Line (EoL) Prüfstandskonzeption</li>
+                        <li data-i18n="c1_l3">HIL / SIL Integration &amp; Systemvalidierung</li>
                         <li data-i18n="c1_l4">Root-Cause-Analyse auf Komponentenebene</li>
                     </ul>
                 </div>
 
                 <div class="card">
-                    <span class="card-num">EMS & FERTIGUNGS-AUDIT</span>
+                    <span class="card-num">EMS &amp; FERTIGUNGS-AUDIT</span>
                     <h3 data-i18n="c2_title">Technische Lieferantenevaluierung</h3>
                     <p data-i18n="c2_desc">Objektive ingenieurtechnische Bewertung potenzieller Elektronik- und EMS-Fertigungspartner in Polen und der DACH-Region vor Auftragsvergabe oder Kooperation.</p>
                     <ul>
-                        <li data-i18n="c2_l1">Analyse der Fertigungs- & Prüftiefe (SMT, THT, AOI, ICT, FCT)</li>
-                        <li data-i18n="c2_l2">Bewertung des Maschinenparks, der ESD-Konformität & Prozessreife</li>
+                        <li data-i18n="c2_l1">Analyse der Fertigungs- &amp; Prüftiefe (SMT, THT, AOI, ICT, FCT)</li>
+                        <li data-i18n="c2_l2">Bewertung des Maschinenparks, der ESD-Konformität &amp; Prozessreife</li>
                         <li data-i18n="c2_l3">Technische Machbarkeitsprüfung (DfM / DfT) für Elektronikbaugruppen</li>
                         <li data-i18n="c2_l4">Unabhängige technische Entscheidungsberichte für Industrieunternehmen</li>
                     </ul>
                 </div>
 
                 <div class="card">
-                    <span class="card-num">INDUSTRIALIZATION & TRANSFER</span>
-                    <h3 data-i18n="c3_title">Industrialisierung & Technologietransfer</h3>
+                    <span class="card-num">INDUSTRIALIZATION &amp; TRANSFER</span>
+                    <h3 data-i18n="c3_title">Industrialisierung &amp; Technologietransfer</h3>
                     <p data-i18n="c3_desc">Strukturierte Begleitung von Serienanläufen (SOP) und Verlagerungsprojekten für Elektronik- und Antriebsbaugruppen – in beide Richtungen zwischen der DACH-Region und Polen.</p>
                     <ul>
-                        <li data-i18n="c3_l1">Prozessaudits & Qualitätsbegleitung vor Ort beim EMS-Partner</li>
-                        <li data-i18n="c3_l2">Elektronik-FMEA (DFMEA / PFMEA) & 8D-Problemlösung</li>
-                        <li data-i18n="c3_l3">Inbetriebnahme & Abnahme von EoL-Prüfmitteln beim Lieferanten</li>
-                        <li data-i18n="c3_l4">Direkte technische Schnittstelle R&D ↔ Fertigung (DE / PL)</li>
+                        <li data-i18n="c3_l1">Prozessaudits &amp; Qualitätsbegleitung vor Ort beim EMS-Partner</li>
+                        <li data-i18n="c3_l2">Elektronik-FMEA (DFMEA / PFMEA) &amp; 8D-Problemlösung</li>
+                        <li data-i18n="c3_l3">Inbetriebnahme &amp; Abnahme von EoL-Prüfmitteln beim Lieferanten</li>
+                        <li data-i18n="c3_l4">Direkte technische Schnittstelle R&amp;D ↔ Fertigung (DE / PL)</li>
                     </ul>
                 </div>
             </div>
@@ -1242,7 +1455,7 @@
 
             <div class="facts-grid">
                 <div class="fact-box">
-                    <strong data-i18n="f1_title">Über 20 Jahre R&D-Erfahrung</strong>
+                    <strong data-i18n="f1_title">Über 20 Jahre R&amp;D-Erfahrung</strong>
                     <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
                 </div>
                 <div class="fact-box">
@@ -1291,12 +1504,12 @@
                 </div>
                 <div class="step">
                     <span class="step-badge" data-i18n="s2_badge">PHASE 02</span>
-                    <h4 data-i18n="s2_title">Evaluierung & Konzeptentwicklung</h4>
+                    <h4 data-i18n="s2_title">Evaluierung &amp; Konzeptentwicklung</h4>
                     <p data-i18n="s2_desc">Vor-Ort-Begehung der Fertigungslinien in Polen und der DACH-Region bzw. Ausarbeitung belastbarer Test- und Industrialisierungskonzepte.</p>
                 </div>
                 <div class="step">
                     <span class="step-badge" data-i18n="s3_badge">PHASE 03</span>
-                    <h4 data-i18n="s3_title">Umsetzung & Serienbegleitung</h4>
+                    <h4 data-i18n="s3_title">Umsetzung &amp; Serienbegleitung</h4>
                     <p data-i18n="s3_desc">Begleitung von Musterphasen, Prüfstands-Abnahmen, Prozessoptimierungen und nachhaltige Stabilisierung bis zum sicheren Serienanlauf (SOP).</p>
                 </div>
                 <div class="step">
@@ -1322,13 +1535,11 @@
                     <h3 data-i18n="sec_c1_title">Projektisolation &amp; Verschlüsselung</h3>
                     <p data-i18n="sec_c1_desc">Strikte logische Trennung von Kundendaten, vollflächige Laufwerksverschlüsselung (BitLocker / AES-256), Mehr-Faktor-Authentifizierung (MFA) sowie verschlüsselte Datenübertragung.</p>
                 </div>
-
                 <div class="card">
                     <span class="card-num" data-i18n="sec_c2_tag">ZERO-DATA-RETENTION · AI</span>
                     <h3 data-i18n="sec_c2_title">Kein Upload in öffentliche KI-Systeme</h3>
                     <p data-i18n="sec_c2_desc">Verbindlicher Verzicht auf die Eingabe oder Verarbeitung vertraulicher Kundendaten, Quellcodes oder Spezifikationen in öffentlichen Cloud-KI-Modellen (Zero-Data-Retention / No-Training).</p>
                 </div>
-
                 <div class="card">
                     <span class="card-num" data-i18n="sec_c3_tag">NDA &amp; VDA ISA · DACH–PL</span>
                     <h3 data-i18n="sec_c3_title">NDA-Konformität &amp; Lieferantenschutz</h3>
@@ -1342,20 +1553,20 @@
                     <span data-i18n="sec_dl_desc">Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 2 Seiten).</span>
                 </div>
                 <div class="tom-actions">
-                    <a href="docs/TOM_Informationssicherheit_DACH-PL_0v2.pdf" target="_blank" rel="noopener" download="TOM_Informationssicherheit_DACH-PL_0v2.pdf" class="btn btn-primary">TOM-Dokument herunterladen (DE&nbsp;–&nbsp;PDF)</a>
-                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL_0v2.pdf" target="_blank" rel="noopener" download="TOM_Bezpieczenstwo_Informacji_DACH-PL_0v2.pdf" class="btn btn-outline-dark">Pobierz dokument TOM (PL&nbsp;–&nbsp;PDF)</a>
+                    <a href="docs/TOM_Informationssicherheit_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-primary">TOM-Dokument herunterladen (DE – PDF)</a>
+                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-outline-dark">Pobierz dokument TOM (PL – PDF)</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="kontakt">
+    <section id="kontakt" >
         <div class="container">
             <div class="contact-panel">
                 <div>
                     <h2 data-i18n="cnt_title">Projektgespräch vereinbaren</h2>
                     <p data-i18n="cnt_desc">Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.</p>
-                    <a href="mailto:j.wiszniewski@dach-pl.de?subject=Projektanfrage%20DACH-PL%20Engineering" class="btn btn-primary" data-i18n="cnt_btn">Direkt per E-Mail anfragen</a>
+                    <a href="mailto:j.wiszniewski@dach-pl.de" class="btn btn-primary" data-i18n="cnt_btn">Direkt per E-Mail anfragen</a>
                 </div>
                 <div class="contact-details">
                     <div>
@@ -1372,7 +1583,7 @@
                     </div>
                     <div>
                         <strong data-i18n="cnt_lbl_avail">Projektverfügbarkeit</strong>
-                        <span data-i18n="cnt_val_avail">Ab Januar 2027 (DACH & Polen vor Ort / Remote)</span>
+                        <span data-i18n="cnt_val_avail">Ab Januar 2027 (DACH &amp; Polen vor Ort / Remote)</span>
                     </div>
                 </div>
             </div>
@@ -1381,58 +1592,12 @@
 
     <footer>
         <div class="container">
-            <div class="footer-top">
+            <div class="footer-top" style="border-bottom: none; padding-bottom: 0;">
                 <div data-i18n="footer_copy">© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.</div>
                 <div class="legal-links">
-                    <button onclick="toggleLegal('impressum')">Impressum</button>
-                    <button onclick="toggleLegal('datenschutz')" data-i18n="footer_privacy">Datenschutzerklärung</button>
+                    <a href="impressum.html" id="impressumLink">Impressum</a>
+                    <a href="datenschutz.html" id="datenschutzLink" data-i18n="footer_privacy">Datenschutzerklärung</a>
                 </div>
-            </div>
-
-            <!-- IMPRESSUM -->
-            <div id="impressum" class="legal-box">
-                <div class="legal-pl-note">Informacja prawna (Impressum) zgodnie z niemieckim prawem (§ 5 DDG) dla biura inżynierskiego zarejestrowanego w Niemczech:</div>
-                <h3>Impressum (Angaben gemäß § 5 DDG)</h3>
-                <p><strong>DACH-PL Engineering</strong><br>
-                Jacek Wiszniewski – Dipl.-Ing. Elektrotechnik / Freiberuflicher Ingenieur (§ 18 EStG)<br>
-                Grimmstraße 5<br>
-                70771 Leinfelden-Echterdingen<br>
-                Deutschland</p>
-
-                <h4>Kontakt</h4>
-                <p>E-Mail: j.wiszniewski@dach-pl.de<br>
-                Telefon: +49 162 4308541</p>
-
-                <h4>Berufsbezeichnung und berufsrechtliche Regelungen</h4>
-                <p>Akademischer Grad: Magister Inżynier (Elektrotechnik), verliehen in der Republik Polen (Universität Zielona Góra).<br>
-                Tätigkeit als freiberuflicher Ingenieur im Sinne des § 18 Abs. 1 Nr. 1 EStG.</p>
-
-                <h4>Umsatzsteuer-ID</h4>
-                <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: [wird nach Erteilung ergänzt]</p>
-
-                <h4>Redaktionell verantwortlich</h4>
-                <p>Jacek Wiszniewski, Anschrift wie oben.</p>
-            </div>
-
-            <!-- DATENSCHUTZ -->
-            <div id="datenschutz" class="legal-box">
-                <div class="legal-pl-note">Polityka prywatności (RODO / DSGVO) – obowiązująca wersja prawna w języku niemieckim:</div>
-                <h3>Datenschutzerklärung (DSGVO)</h3>
-                <h4>1. Datenschutz auf einen Blick</h4>
-                <p>Diese Website dient ausschließlich der Information über das Ingenieurbüro DACH-PL Engineering. Es werden keine Tracking-Cookies, keine Analyse-Tools (wie Google Analytics) und keine externen Schriftarten-Server eingesetzt.</p>
-
-                <h4>2. Verantwortliche Stelle</h4>
-                <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
-                Jacek Wiszniewski, Leinfelden-Echterdingen, E-Mail: j.wiszniewski@dach-pl.de</p>
-
-                <h4>3. Hosting und Server-Log-Dateien (GitHub Pages)</h4>
-                <p>Diese Website wird über den Dienst <strong>GitHub Pages</strong> (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf dieser statischen Website erfasst der Hosting-Provider automatisch technisch notwendige Verbindungsdaten in sogenannten Server-Log-Dateien (IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp und Betriebssystem), um die Systemsicherheit und fehlerfreie Auslieferung der Seite zu gewährleisten. Rechtsgrundlage ist unser berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.</p>
-
-                <h4>4. Kontaktaufnahme per E-Mail</h4>
-                <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
-
-                <h4>5. Ihre Rechte</h4>
-                <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Löschung dieser Daten.</p>
             </div>
         </div>
     </footer>
@@ -1627,7 +1792,6 @@
 
         let currentLang = 'de';
 
-        // --- 3D PCB Logo Animation Controller (DE=0° white, PL=180° black) ---
         const pcbController = (() => {
             const board = document.getElementById('pcbBoard');
             const logoLink = document.getElementById('logoLink');
@@ -1818,59 +1982,70 @@
                 }
             });
 
-            const btnText = currentLang === 'de' ? 'PL' : 'DE';
-            document.getElementById('langBtn').textContent = btnText;
-            document.getElementById('langBtnMobile').textContent = btnText;
+            const deBtn = document.getElementById('langDeBtn');
+            const plBtn = document.getElementById('langPlBtn');
+            if (deBtn && plBtn) {
+                deBtn.classList.toggle('active', currentLang === 'de');
+                plBtn.classList.toggle('active', currentLang === 'pl');
+                deBtn.setAttribute('aria-pressed', currentLang === 'de' ? 'true' : 'false');
+                plBtn.setAttribute('aria-pressed', currentLang === 'pl' ? 'true' : 'false');
+            }
 
-            document.querySelectorAll('.legal-pl-note').forEach(note => {
-                note.style.display = currentLang === 'pl' ? 'block' : 'none';
-            });
+            const impLink = document.getElementById('impressumLink');
+            const datLink = document.getElementById('datenschutzLink');
+            const q = currentLang === 'pl' ? '?lang=pl' : '';
+            if (impLink) impLink.setAttribute('href', 'impressum.html' + q);
+            if (datLink) datLink.setAttribute('href', 'datenschutz.html' + q);
 
             if (!isInit && changed) {
                 pcbController.flipToLang(currentLang);
             }
         }
 
-        function toggleLang() {
-            setLang(currentLang === 'de' ? 'pl' : 'de');
-        }
-
-        // Automatyczne przełączenie języka (priorytet: parametr URL ?lang=pl, następnie język przeglądarki)
         const urlParams = new URLSearchParams(window.location.search);
         const browserLang = (navigator.language || '').toLowerCase();
 
         if (urlParams.get('lang') === 'pl' || (!urlParams.get('lang') && browserLang.startsWith('pl'))) {
             setLang('pl', true);
+        } else {
+            setLang('de', true);
         }
 
-        // Startowa animacja 2 pełnych obrotów (720°) z ease-out na właściwą stronę języka
         pcbController.playIntro(currentLang);
 
         function toggleMobileMenu() {
-            const nav = document.getElementById('mainNav');
+            const header = document.getElementById('siteHeader');
+            const drawer = document.getElementById('mobileDrawer');
             const btn = document.getElementById('menuToggleBtn');
-            const isOpen = nav.classList.toggle('open');
+            const isOpen = drawer.classList.toggle('open');
+            header.classList.toggle('menu-open', isOpen);
             btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            btn.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+            drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
         }
 
         function closeMobileMenu() {
-            const nav = document.getElementById('mainNav');
+            const header = document.getElementById('siteHeader');
+            const drawer = document.getElementById('mobileDrawer');
             const btn = document.getElementById('menuToggleBtn');
-            if (nav && nav.classList.contains('open')) {
-                nav.classList.remove('open');
-                if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (drawer && drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                header.classList.remove('menu-open');
+                if (btn) {
+                    btn.setAttribute('aria-expanded', 'false');
+                    btn.setAttribute('aria-label', 'Menü öffnen');
+                }
+                drawer.setAttribute('aria-hidden', 'true');
             }
         }
 
-        function toggleLegal(id) {
-            const target = document.getElementById(id);
-            const otherId = id === 'impressum' ? 'datenschutz' : 'impressum';
-            document.getElementById(otherId).classList.remove('active');
-            target.classList.toggle('active');
-            if (target.classList.contains('active')) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileMenu();
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 920) closeMobileMenu();
+        });
     </script>
 </body>
 </html>

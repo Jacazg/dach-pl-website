@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung | DACH-PL Engineering – Jacek Wiszniewski</title>
+    <meta name="description" content="Datenschutzerklärung (DSGVO) der Website DACH-PL Engineering, Jacek Wiszniewski, Leinfelden-Echterdingen.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2b">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=2b">
+    <link rel="icon" href="favicon.ico?v=2b" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2b">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f4f4f5;
+            --bg-dark: #18181b;
+            --bg-dark-2: #27272a;
+            --footer-bg: #09090b;
+            --footer-text: #a1a1aa;
+            --footer-link: #d4d4d8;
+            --footer-border: #27272a;
+            --text-main: #27272a;
+            --text-muted: #52525b;
+            --accent: #991b1b;
+            --accent-hover: #7f1d1d;
+            --border: #e4e4e7;
+            --card-radius: 2px;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            background-color: var(--bg-secondary);
+            line-height: 1.65;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 200;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+            gap: 16px;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .pcb-scene {
+            --s: 46px;
+            --t: 5.2px;
+            width: var(--s);
+            height: var(--s);
+            perspective: calc(var(--s) * 5.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pcb-board {
+            width: var(--s);
+            height: var(--s);
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(10deg) rotateY(0deg);
+            will-change: transform;
+        }
+
+        .pcb-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 3px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .pcb-front {
+            background:
+                radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.96)),
+                repeating-linear-gradient(0deg, rgba(15, 25, 38, 0.03) 0 1px, transparent 1px 6px),
+                repeating-linear-gradient(90deg, rgba(15, 25, 38, 0.03) 0 1px, transparent 1px 6px);
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+            transform: translateZ(calc(var(--t) / 2));
+        }
+
+        .pcb-back {
+            background: radial-gradient(circle at 26% 20%, #243247 0%, #0f1726 70%, #070b12 100%);
+            border: 1px solid #3d4f69;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+            transform: rotateY(180deg) translateZ(calc(var(--t) / 2));
+        }
+
+        .pcb-face svg {
+            width: 90%;
+            height: 90%;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .pcb-edge {
+            position: absolute;
+            backface-visibility: visible;
+            pointer-events: none;
+        }
+
+        .pcb-edge-right,
+        .pcb-edge-left {
+            width: var(--t);
+            height: calc(var(--s) - 2px);
+            top: 1px;
+            left: calc((var(--s) - var(--t)) / 2);
+            background: linear-gradient(
+                90deg,
+                #0f172a 0%, #0f172a 14%,
+                #d49407 14%, #d49407 24%,
+                #8a9a5b 24%, #a5b378 50%, #7c8b50 76%,
+                #d49407 76%, #d49407 86%,
+                #e2e8f0 86%, #e2e8f0 100%
+            );
+        }
+
+        .pcb-edge-right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+        .pcb-edge-left  { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+
+        .pcb-edge-top,
+        .pcb-edge-bottom {
+            width: calc(var(--s) - 2px);
+            height: var(--t);
+            left: 1px;
+            top: calc((var(--s) - var(--t)) / 2);
+            background: linear-gradient(
+                180deg,
+                #0f172a 0%, #0f172a 14%,
+                #d49407 14%, #d49407 24%,
+                #7c8b50 24%, #a5b378 50%, #8a9a5b 76%,
+                #d49407 76%, #d49407 86%,
+                #e2e8f0 86%, #e2e8f0 100%
+            );
+        }
+
+        .pcb-edge-top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+        .pcb-edge-bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+
+        .logo .left-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .logo .d-name {
+            font-size: 1.18rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--bg-dark);
+        }
+
+        .logo .d-eng {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        .logo .divider {
+            width: 1px;
+            height: 26px;
+            background: #cbd5e1;
+            margin: 0 2px;
+        }
+
+        .logo .right-person {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #334155;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+        }
+
+        
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-shrink: 0;
+        }
+
+        .back-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.18s ease;
+            white-space: nowrap;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 2px;
+            min-height: 36px;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 600;
+            letter-spacing: inherit;
+            color: #94a3b8;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.18s ease;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            color: var(--bg-dark);
+        }
+
+        .lang-btn.active {
+            font-weight: 700;
+        }
+
+        .lang-btn.active::after {
+            content: "";
+            position: absolute;
+            left: 2px;
+            right: 2px;
+            bottom: 4px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .lang-sep {
+            color: #cbd5e1;
+            font-weight: 500;
+            pointer-events: none;
+        }
+
+        main {
+            flex: 1;
+            padding: 56px 0 72px;
+        }
+
+        .legal-card {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--bg-dark);
+            border-radius: var(--card-radius);
+            padding: 44px 48px;
+        }
+
+        .legal-eyebrow {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .legal-card h1 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            color: var(--bg-dark);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .legal-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin: 24px 0 8px;
+        }
+
+        .legal-card p {
+            font-size: 0.96rem;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .legal-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-card a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .legal-pl-note {
+            display: none;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 12px 16px;
+            margin-bottom: 22px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .legal-bottom-nav {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 14px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 36px 0 28px;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--footer-border);
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--footer-border);
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #f4f4f5;
+        }
+
+        .footer-brand-icon {
+            width: 38px;
+            height: 38px;
+            padding: 3px;
+            border-radius: 3px;
+            background: #f8fafc;
+            border: 1px solid #3f3f46;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .footer-brand-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .footer-brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.25;
+        }
+
+        .footer-brand-name {
+            font-size: 0.94rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .footer-brand-domain {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: #d4d4d8;
+            letter-spacing: 0.02em;
+            transition: color 0.18s ease;
+        }
+
+        .footer-brand:hover .footer-brand-domain {
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .footer-bottom {
+            padding-top: 16px;
+            font-size: 0.8rem;
+            color: var(--footer-text);
+        }
+
+        .legal-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .legal-links a {
+            color: var(--footer-link);
+            font-size: 0.85rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .legal-links a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            .nav-inner { height: 68px; gap: 8px; }
+            .logo { gap: 7px; }
+            .pcb-scene { --s: 34px; --t: 4px; }
+            .logo .d-name { font-size: 0.9rem; }
+            .logo .d-eng { font-size: 0.50rem; letter-spacing: 0.08em; }
+            .logo .divider { height: 18px; margin: 0 1px; }
+            .logo .right-person { font-size: 0.70rem; }
+            .header-actions { gap: 10px; }
+            .back-link { font-size: 0.78rem; }
+            .lang-toggle { font-size: 0.76rem; gap: 4px; }
+            main { padding: 32px 0 48px; }
+            .legal-card { padding: 26px 20px; }
+        }
+
+        @media (max-width: 520px) {
+            .logo .divider,
+            .logo .right-person { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="siteHeader">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" id="logoLink" aria-label="DACH-PL Engineering – Jacek Wiszniewski">
+                
+                <div class="pcb-scene" aria-hidden="true">
+                    <div class="pcb-board" id="pcbBoard">
+                        <div class="pcb-face pcb-front">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="pcbF-de" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="16%" stop-color="#111827"/>
+                                        <stop offset="46%" stop-color="#c81e1e"/>
+                                        <stop offset="56%" stop-color="#dc2626"/>
+                                        <stop offset="84%" stop-color="#eab308"/>
+                                        <stop offset="100%" stop-color="#ca8a04"/>
+                                    </linearGradient>
+                                    <linearGradient id="pcbF-pl" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="44%" stop-color="#ffffff"/>
+                                        <stop offset="56%" stop-color="#dc2626"/>
+                                        <stop offset="100%" stop-color="#b91c1c"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="8" cy="8" r="2.7" fill="#d49407"/><circle cx="8" cy="8" r="1.15" fill="#f8fafc"/>
+                                <circle cx="92" cy="8" r="2.7" fill="#d49407"/><circle cx="92" cy="8" r="1.15" fill="#f8fafc"/>
+                                <circle cx="8" cy="92" r="2.7" fill="#d49407"/><circle cx="8" cy="92" r="1.15" fill="#f8fafc"/>
+                                <circle cx="92" cy="92" r="2.7" fill="#d49407"/><circle cx="92" cy="92" r="1.15" fill="#f8fafc"/>
+                                <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="#475569" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="#475569" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="54.5" r="6.5" fill="#475569"/><circle cx="50" cy="29.5" r="6.5" fill="#475569"/><circle cx="91.5" cy="54.5" r="6.5" fill="#475569"/>
+                                <circle cx="8.5" cy="70.5" r="6.5" fill="#475569"/><circle cx="50" cy="45.5" r="6.5" fill="#475569"/><circle cx="91.5" cy="70.5" r="6.5" fill="#475569"/>
+                                <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="url(#pcbF-de)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="54.5" r="5.4" fill="url(#pcbF-de)"/><circle cx="50" cy="29.5" r="5.4" fill="url(#pcbF-de)"/><circle cx="91.5" cy="54.5" r="5.4" fill="url(#pcbF-de)"/>
+                                <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="url(#pcbF-pl)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="70.5" r="5.4" fill="url(#pcbF-pl)"/><circle cx="50" cy="45.5" r="5.4" fill="url(#pcbF-pl)"/><circle cx="91.5" cy="70.5" r="5.4" fill="url(#pcbF-pl)"/>
+                                <circle cx="8.5" cy="54.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                                <circle cx="50" cy="29.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                                <circle cx="91.5" cy="54.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                                <circle cx="8.5" cy="70.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                                <circle cx="50" cy="45.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                                <circle cx="91.5" cy="70.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            </svg>
+                        </div>
+                        <div class="pcb-face pcb-back">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="pcbB-pl" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="44%" stop-color="#ffffff"/>
+                                        <stop offset="56%" stop-color="#ef4444"/>
+                                        <stop offset="100%" stop-color="#dc2626"/>
+                                    </linearGradient>
+                                    <linearGradient id="pcbB-de" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                        <stop offset="0%" stop-color="#060910"/>
+                                        <stop offset="16%" stop-color="#111827"/>
+                                        <stop offset="46%" stop-color="#dc2626"/>
+                                        <stop offset="56%" stop-color="#ef4444"/>
+                                        <stop offset="84%" stop-color="#facc15"/>
+                                        <stop offset="100%" stop-color="#eab308"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="8" cy="8" r="2.7" fill="#d49407"/><circle cx="8" cy="8" r="1.15" fill="#0b111c"/>
+                                <circle cx="92" cy="8" r="2.7" fill="#d49407"/><circle cx="92" cy="8" r="1.15" fill="#0b111c"/>
+                                <circle cx="8" cy="92" r="2.7" fill="#d49407"/><circle cx="8" cy="92" r="1.15" fill="#0b111c"/>
+                                <circle cx="92" cy="92" r="2.7" fill="#d49407"/><circle cx="92" cy="92" r="1.15" fill="#0b111c"/>
+                                <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="rgba(203, 213, 225, 0.62)" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="rgba(203, 213, 225, 0.62)" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="54.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/><circle cx="50" cy="29.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/><circle cx="91.5" cy="54.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/>
+                                <circle cx="8.5" cy="70.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/><circle cx="50" cy="45.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/><circle cx="91.5" cy="70.5" r="6.5" fill="rgba(203, 213, 225, 0.62)"/>
+                                <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="url(#pcbB-pl)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="54.5" r="5.4" fill="url(#pcbB-pl)"/><circle cx="50" cy="29.5" r="5.4" fill="url(#pcbB-pl)"/><circle cx="91.5" cy="54.5" r="5.4" fill="url(#pcbB-pl)"/>
+                                <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="url(#pcbB-de)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <circle cx="8.5" cy="70.5" r="5.4" fill="url(#pcbB-de)"/><circle cx="50" cy="45.5" r="5.4" fill="url(#pcbB-de)"/><circle cx="91.5" cy="70.5" r="5.4" fill="url(#pcbB-de)"/>
+                                <circle cx="8.5" cy="54.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                                <circle cx="50" cy="29.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                                <circle cx="91.5" cy="54.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                                <circle cx="8.5" cy="70.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                                <circle cx="50" cy="45.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                                <circle cx="91.5" cy="70.5" r="2.3" fill="#0b111c" stroke="rgba(203, 213, 225, 0.62)" stroke-width="0.95"/>
+                            </svg>
+                        </div>
+                        <div class="pcb-edge pcb-edge-right"></div>
+                        <div class="pcb-edge pcb-edge-left"></div>
+                        <div class="pcb-edge pcb-edge-top"></div>
+                        <div class="pcb-edge pcb-edge-bottom"></div>
+                    </div>
+                </div>
+                <div class="left-brand">
+                    <span class="d-name">DACH-PL</span>
+                    <span class="d-eng">ENGINEERING</span>
+                </div>
+                <div class="divider"></div>
+                <div class="right-person">Jacek Wiszniewski</div>
+            
+            </a>
+
+            <div class="header-actions">
+                <a href="index.html" class="back-link" id="topHomeLink" data-i18n="back_home">← Startseite</a>
+                <div class="lang-toggle" role="group" aria-label="Sprache wechseln">
+                    <button type="button" class="lang-btn active" id="langDeBtn" onclick="setLang('de')" aria-pressed="true">DE</button>
+                    <span class="lang-sep" aria-hidden="true">/</span>
+                    <button type="button" class="lang-btn" id="langPlBtn" onclick="setLang('pl')" aria-pressed="false">PL</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <article class="legal-card">
+                <span class="legal-eyebrow">DATENSCHUTZ · DSGVO / RODO</span>
+                <div class="legal-pl-note">Polityka prywatności (RODO / DSGVO) – obowiązująca wersja prawna w języku niemieckim:</div>
+                <h1>Datenschutzerklärung (DSGVO)</h1>
+                <h4>1. Datenschutz auf einen Blick</h4>
+                <p>Diese Website dient ausschließlich der Information über das Ingenieurbüro DACH-PL Engineering. Es werden keine Tracking-Cookies, keine Analyse-Tools (wie Google Analytics) und keine externen Schriftarten-Server eingesetzt.</p>
+
+                <h4>2. Verantwortliche Stelle</h4>
+                <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br>
+                Jacek Wiszniewski, Leinfelden-Echterdingen, E-Mail: j.wiszniewski@dach-pl.de</p>
+
+                <h4>3. Hosting und Server-Log-Dateien (GitHub Pages)</h4>
+                <p>Diese Website wird über den Dienst <strong>GitHub Pages</strong> (GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA) gehostet. Beim Aufruf dieser statischen Website erfasst der Hosting-Provider automatisch technisch notwendige Verbindungsdaten in sogenannten Server-Log-Dateien (IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp und Betriebssystem), um die Systemsicherheit und fehlerfreie Auslieferung der Seite zu gewährleisten. Rechtsgrundlage ist unser berechtigtes Interesse gemäß Art. 6 Abs. 1 lit. f DSGVO. Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen.</p>
+
+                <h4>4. Kontaktaufnahme per E-Mail</h4>
+                <p>Wenn Sie uns per E-Mail kontaktieren, werden Ihre Angaben inklusive der von Ihnen angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert (Art. 6 Abs. 1 lit. b DSGVO). Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.</p>
+
+                <h4>5. Ihre Rechte</h4>
+                <p>Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung sowie ein Recht auf Berichtigung oder Löschung dieser Daten.</p>
+                <div class="legal-bottom-nav">
+                    <a href="index.html" id="botHomeLink" data-i18n="back_home_full">← Zurück zur Startseite</a>
+                    <a href="impressum.html" id="otherLegalLink" data-i18n="other_legal">Impressum ansehen →</a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <a href="index.html" class="footer-brand" id="footerBrandLink" aria-label="DACH-PL Engineering – www.dach-pl.de">
+                    <span class="footer-brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="ftr-de" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                    <stop offset="0%" stop-color="#0f172a"/>
+                                    <stop offset="16%" stop-color="#111827"/>
+                                    <stop offset="46%" stop-color="#c81e1e"/>
+                                    <stop offset="56%" stop-color="#dc2626"/>
+                                    <stop offset="84%" stop-color="#eab308"/>
+                                    <stop offset="100%" stop-color="#ca8a04"/>
+                                </linearGradient>
+                                <linearGradient id="ftr-pl" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="94" y2="0">
+                                    <stop offset="0%" stop-color="#ffffff"/>
+                                    <stop offset="44%" stop-color="#ffffff"/>
+                                    <stop offset="56%" stop-color="#dc2626"/>
+                                    <stop offset="100%" stop-color="#b91c1c"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="#475569" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="#475569" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            <circle cx="8.5" cy="54.5" r="6.5" fill="#475569"/><circle cx="50" cy="29.5" r="6.5" fill="#475569"/><circle cx="91.5" cy="54.5" r="6.5" fill="#475569"/>
+                            <circle cx="8.5" cy="70.5" r="6.5" fill="#475569"/><circle cx="50" cy="45.5" r="6.5" fill="#475569"/><circle cx="91.5" cy="70.5" r="6.5" fill="#475569"/>
+                            <path d="M 8.5 54.5 H 17.5 L 42.5 29.5 H 57.5 L 82.5 54.5 H 91.5" fill="none" stroke="url(#ftr-de)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            <circle cx="8.5" cy="54.5" r="5.4" fill="url(#ftr-de)"/><circle cx="50" cy="29.5" r="5.4" fill="url(#ftr-de)"/><circle cx="91.5" cy="54.5" r="5.4" fill="url(#ftr-de)"/>
+                            <path d="M 8.5 70.5 H 25 L 50 45.5 L 75 70.5 H 91.5" fill="none" stroke="url(#ftr-pl)" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            <circle cx="8.5" cy="70.5" r="5.4" fill="url(#ftr-pl)"/><circle cx="50" cy="45.5" r="5.4" fill="url(#ftr-pl)"/><circle cx="91.5" cy="70.5" r="5.4" fill="url(#ftr-pl)"/>
+                            <circle cx="8.5" cy="54.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            <circle cx="50" cy="29.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            <circle cx="91.5" cy="54.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            <circle cx="8.5" cy="70.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            <circle cx="50" cy="45.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                            <circle cx="91.5" cy="70.5" r="2.3" fill="#f8fafc" stroke="#475569" stroke-width="0.95"/>
+                        </svg>
+                    </span>
+                    <span class="footer-brand-text">
+                        <span class="footer-brand-name">DACH-PL Engineering – Jacek Wiszniewski</span>
+                        <span class="footer-brand-domain">www.dach-pl.de</span>
+                    </span>
+                </a>
+                <div class="legal-links">
+                    <a href="index.html" id="footerHomeLink" data-i18n="home_lbl">Startseite</a>
+                    <a href="impressum.html" id="impressumLink">Impressum</a>
+                    <a href="datenschutz.html" id="datenschutzLink" data-i18n="footer_privacy">Datenschutzerklärung</a>
+                </div>
+            </div>
+            <div class="footer-bottom" data-i18n="footer_copy">© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.</div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            de: {
+                back_home: "← Startseite",
+                back_home_full: "← Zurück zur Startseite",
+                home_lbl: "Startseite",
+                other_legal: "Impressum ansehen →",
+                footer_copy: "© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Alle Rechte vorbehalten.",
+                footer_privacy: "Datenschutzerklärung"
+            },
+            pl: {
+                back_home: "← Strona główna",
+                back_home_full: "← Powrót na stronę główną",
+                home_lbl: "Strona główna",
+                other_legal: "Zobacz Impressum (§ 5 DDG) →",
+                footer_copy: "© 2026–2027 DACH-PL Engineering – Jacek Wiszniewski. Wszelkie prawa zastrzeżone.",
+                footer_privacy: "Polityka prywatności (DSGVO)"
+            }
+        };
+
+        let currentLang = 'de';
+
+        const pcbController = (() => {
+            const board = document.getElementById('pcbBoard');
+            const logoLink = document.getElementById('logoLink');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+            let angle = 0;
+            let mode = 'idle'; // 'idle' | 'tween' | 'spin'
+            let rafId = null;
+            let lastTime = 0;
+            let spinVel = 0;
+            let tweenStart = null;
+            let tweenDur = 0;
+            let tweenFrom = 0;
+            let tweenTo = 0;
+            let tweenEase = (t) => t;
+            let lastPointerType = '';
+
+            const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+            const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
+            // Steady slow spin (~6 s per 360° turn) with C1-smooth ease-out brake over final 120°
+            function startSteadyBrakeTween(totalDelta) {
+                const v = 62; // deg/s
+                const brakeDeg = Math.min(120, totalDelta * 0.45);
+                const steadyDeg = totalDelta - brakeDeg;
+                const tSteady = steadyDeg / v;
+                const tBrake = (2 * brakeDeg) / v;
+                const tTotal = tSteady + tBrake;
+                const steadyFrac = steadyDeg / totalDelta;
+                const tSplit = tSteady / tTotal;
+
+                const easeFn = (u) => {
+                    if (u <= tSplit) return (u / tSplit) * steadyFrac;
+                    const s = (u - tSplit) / (1 - tSplit);
+                    return steadyFrac + (1 - steadyFrac) * (2 * s - s * s);
+                };
+                startTween(angle + totalDelta, tTotal * 1000, easeFn);
+            }
+
+            function targetModForLang(lang) {
+                return lang === 'pl' ? 180 : 0;
+            }
+
+            function render(deg) {
+                if (!board) return;
+                const rad = (deg * Math.PI) / 180;
+                const rx = 10 + 6 * Math.abs(Math.sin(rad));
+                const rz = -4.5 * Math.sin(rad);
+                board.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) rotateY(${deg.toFixed(2)}deg)`;
+            }
+
+            function stopLoop() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            }
+
+            function tick(now) {
+                if (!lastTime) lastTime = now;
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+
+                if (mode === 'tween') {
+                    if (tweenStart === null) tweenStart = now;
+                    const u = Math.min(1, Math.max(0, (now - tweenStart) / tweenDur));
+                    angle = tweenFrom + (tweenTo - tweenFrom) * tweenEase(u);
+                    render(angle);
+                    if (u >= 1) {
+                        angle = tweenTo;
+                        render(angle);
+                        mode = 'idle';
+                        rafId = null;
+                        return;
+                    }
+                    rafId = requestAnimationFrame(tick);
+                } else if (mode === 'spin') {
+                    // Smooth ramp-up to calm, slow 60 deg/s continuous spin (~6 s per full 360° turn)
+                    spinVel = Math.min(60, spinVel + 240 * dt);
+                    angle += spinVel * dt;
+                    render(angle);
+                    rafId = requestAnimationFrame(tick);
+                } else {
+                    rafId = null;
+                }
+            }
+
+            function startTween(toAngle, durationMs, easeFn) {
+                if (reducedMotion.matches) {
+                    stopLoop();
+                    mode = 'idle';
+                    angle = toAngle;
+                    render(angle);
+                    return;
+                }
+                tweenFrom = angle;
+                tweenTo = toAngle;
+                tweenDur = durationMs;
+                tweenEase = easeFn;
+                tweenStart = null;
+                lastTime = 0;
+                mode = 'tween';
+                if (rafId === null) rafId = requestAnimationFrame(tick);
+            }
+
+            function playIntro(lang) {
+                angle = targetModForLang(lang);
+                render(angle);
+                if (!reducedMotion.matches) {
+                    // 1 slow full rotation (360°) with silky ease-out landing on active language's face
+                    startSteadyBrakeTween(360);
+                }
+            }
+
+            function flipToLang(lang) {
+                const targetMod = targetModForLang(lang);
+                if (mode === 'spin') return; // while hovering, keep spinning; mouseleave settles on new lang
+                const curMod = ((angle % 360) + 360) % 360;
+                const baseDelta = (targetMod - curMod + 360) % 360;
+                // 1.5 slow rotations (180° + 360° = 540°) ending cleanly on the new language's face
+                startSteadyBrakeTween(baseDelta + 360);
+            }
+
+            function startHoverSpin() {
+                if (reducedMotion.matches) return;
+                spinVel = mode === 'spin' ? spinVel : 18;
+                lastTime = 0;
+                mode = 'spin';
+                if (rafId === null) rafId = requestAnimationFrame(tick);
+            }
+
+            function settleFromHover() {
+                if (mode !== 'spin') return;
+                const targetMod = targetModForLang(currentLang);
+                const curMod = ((angle % 360) + 360) % 360;
+                let delta = (targetMod - curMod + 360) % 360;
+                if (delta < 25) delta += 360;
+                const dur = Math.min(2800, Math.max(850, (2 * delta / 60) * 1000));
+                startTween(angle + delta, dur, easeOutQuad);
+            }
+
+            function triggerSingleSpin() {
+                if (reducedMotion.matches || mode === 'spin') return;
+                const targetMod = targetModForLang(currentLang);
+                const curMod = ((angle % 360) + 360) % 360;
+                let delta = (targetMod - curMod + 360) % 360;
+                if (delta < 180) delta += 360; // full slow single 360° spin back to current language's face
+                startTween(angle + delta, 5200, easeInOutSine);
+            }
+
+            if (logoLink) {
+                logoLink.addEventListener('pointerdown', (e) => {
+                    lastPointerType = e.pointerType || '';
+                });
+                logoLink.addEventListener('pointerenter', (e) => {
+                    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                        startHoverSpin();
+                    }
+                });
+                logoLink.addEventListener('pointerleave', (e) => {
+                    if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+                        settleFromHover();
+                    }
+                });
+                logoLink.addEventListener('click', (e) => {
+                    const isTouchInteraction = lastPointerType === 'touch' || !hoverCapable.matches;
+                    if (isTouchInteraction) {
+                        if (window.scrollY < 40) e.preventDefault();
+                        triggerSingleSpin();
+                    }
+                });
+            }
+
+            return { playIntro, flipToLang };
+        })();
+
+        function setLang(lang, isInit = false) {
+            if (lang !== 'de' && lang !== 'pl') return;
+            const changed = lang !== currentLang;
+            currentLang = lang;
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            const deBtn = document.getElementById('langDeBtn');
+            const plBtn = document.getElementById('langPlBtn');
+            if (deBtn && plBtn) {
+                deBtn.classList.toggle('active', currentLang === 'de');
+                plBtn.classList.toggle('active', currentLang === 'pl');
+                deBtn.setAttribute('aria-pressed', currentLang === 'de' ? 'true' : 'false');
+                plBtn.setAttribute('aria-pressed', currentLang === 'pl' ? 'true' : 'false');
+            }
+
+            document.querySelectorAll('.legal-pl-note').forEach(note => {
+                note.style.display = currentLang === 'pl' ? 'block' : 'none';
+            });
+
+            const q = currentLang === 'pl' ? '?lang=pl' : '';
+            document.getElementById('logoLink').setAttribute('href', 'index.html' + q);
+            document.getElementById('topHomeLink').setAttribute('href', 'index.html' + q);
+            document.getElementById('botHomeLink').setAttribute('href', 'index.html' + q);
+            document.getElementById('footerHomeLink').setAttribute('href', 'index.html' + q);
+            document.getElementById('footerBrandLink').setAttribute('href', 'index.html' + q);
+            document.getElementById('impressumLink').setAttribute('href', 'impressum.html' + q);
+            document.getElementById('datenschutzLink').setAttribute('href', 'datenschutz.html' + q);
+            document.getElementById('otherLegalLink').setAttribute('href', 'impressum.html' + q);
+
+            if (!isInit && changed) {
+                pcbController.flipToLang(currentLang);
+            }
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const browserLang = (navigator.language || '').toLowerCase();
+
+        if (urlParams.get('lang') === 'pl' || (!urlParams.get('lang') && browserLang.startsWith('pl'))) {
+            setLang('pl', true);
+        } else {
+            setLang('de', true);
+        }
+
+        pcbController.playIntro(currentLang);
+    </script>
+</body>
+</html>
