@@ -644,38 +644,68 @@
         }
 
         .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
+            display: inline-grid;
+            grid-template-columns: repeat(2, minmax(230px, 1fr));
+            gap: 14px;
         }
 
         .btn {
-            display: inline-block;
-            padding: 14px 28px;
-            border-radius: var(--card-radius);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 12px 22px;
+            border-radius: 3px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             text-decoration: none;
-            transition: all 0.2s;
+            text-align: center;
+            white-space: nowrap;
+            transition: all 0.2s var(--ease-out);
+        }
+
+        .svg-ico {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            transition: transform 0.18s ease;
+        }
+
+        .badge-pdf {
+            font-family: var(--font-mono);
+            font-size: 0.70rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 2px;
+            letter-spacing: 0.04em;
         }
 
         .btn-primary {
             background-color: var(--accent);
+            border: 1px solid var(--accent);
             color: #ffffff;
         }
 
         .btn-primary:hover {
             background-color: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-primary:hover .svg-ico-arrow {
+            transform: translateX(3px);
         }
 
         .btn-outline {
+            background-color: #ffffff;
             border: 1px solid var(--btn-outline-border);
             color: var(--btn-outline-text);
         }
 
         .btn-outline:hover {
             border-color: var(--accent);
-            background: var(--btn-outline-hover-bg);
+            color: var(--accent);
+            background: var(--tint-hover);
         }
 
         .btn-outline-dark {
@@ -997,25 +1027,37 @@
         }
 
         .tom-box .btn-outline-dark {
-            background: var(--tom-btn2-bg);
-            border-color: var(--tom-btn2-border);
-            color: var(--tom-btn2-text);
+            background: #f4f4f5;
+            border: 1px solid #d4d4d8;
+            color: #18181b;
         }
 
         .tom-box .btn-outline-dark:hover {
             border-color: var(--accent);
             color: var(--accent);
+            background: var(--tint-hover);
         }
 
         .tom-actions {
-            display: flex;
-            flex-wrap: wrap;
+            display: inline-grid;
+            grid-template-columns: repeat(2, minmax(215px, 1fr));
             gap: 12px;
         }
 
         .tom-actions .btn {
-            padding: 11px 20px;
+            min-height: 46px;
+            padding: 11px 18px;
             font-size: 0.9rem;
+        }
+
+        .tom-actions .btn-primary .badge-pdf {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+
+        .tom-actions .btn-outline-dark .badge-pdf {
+            background: #e4e4e7;
+            color: #18181b;
         }
 
         /* Contact Box */
@@ -1206,17 +1248,31 @@
             header.scrolled ~ .mobile-drawer .mobile-panel {
                 margin-top: 52px;
             }
+            .cta-group {
+                display: grid;
+                width: 100%;
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .cta-group .btn,
+            .contact-panel .btn-primary {
+                width: 100%;
+                white-space: normal;
+            }
             .tom-box {
                 padding: 20px;
             }
             .tom-actions {
                 width: 100%;
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
             .tom-actions .btn {
                 width: 100%;
-                text-align: center;
-                padding: 11px 12px;
-                font-size: 0.86rem;
+                white-space: normal;
+                min-height: 46px;
+                padding: 11px 16px;
+                font-size: 0.9rem;
             }
             .logo {
                 gap: 7px;
@@ -1437,7 +1493,7 @@
             <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH&#8288;–&#8288;Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
             <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.</p>
             <div class="cta-group">
-                <a href="#kontakt" class="btn btn-primary" data-i18n="hero_cta1">Projektanfrage stellen</a>
+                <a href="#kontakt" class="btn btn-primary"><span data-i18n="hero_cta1">Projektanfrage stellen</span><svg class="svg-ico svg-ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
                 <a href="#leistungen" class="btn btn-outline" data-i18n="hero_cta2">Leistungsspektrum ansehen</a>
             </div>
         </div>
@@ -1600,8 +1656,8 @@
                     <span data-i18n="sec_dl_desc">Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 2 Seiten).</span>
                 </div>
                 <div class="tom-actions">
-                    <a href="docs/TOM_Informationssicherheit_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-primary">TOM-Dokument herunterladen (DE – PDF)</a>
-                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-outline-dark">Pobierz dokument TOM (PL – PDF)</a>
+                    <a href="docs/TOM_Informationssicherheit_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-primary"><svg class="svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5 7l3 3 3-3M3 13h10"/></svg><span data-i18n="tom_de_btn">TOM-Dokument (DE)</span><span class="badge-pdf">PDF</span></a>
+                    <a href="docs/TOM_Bezpieczenstwo_Informacji_DACH-PL_0v2.pdf" target="_blank" download class="btn btn-outline-dark"><svg class="svg-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M5 7l3 3 3-3M3 13h10"/></svg><span data-i18n="tom_pl_btn">TOM-Dokument (PL)</span><span class="badge-pdf">PDF</span></a>
                 </div>
             </div>
         </div>
@@ -1613,7 +1669,7 @@
                 <div>
                     <h2 data-i18n="cnt_title">Projektgespräch vereinbaren</h2>
                     <p data-i18n="cnt_desc">Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.</p>
-                    <a href="mailto:j.wiszniewski@dach-pl.de" class="btn btn-primary" data-i18n="cnt_btn">Direkt per E-Mail anfragen</a>
+                    <a href="mailto:j.wiszniewski@dach-pl.de" class="btn btn-primary"><span data-i18n="cnt_btn">Direkt per E-Mail anfragen</span><svg class="svg-ico svg-ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
                 </div>
                 <div class="contact-details">
                     <div>
@@ -1732,6 +1788,8 @@
                 sec_c3_desc: "Weitergabe von RFQ-Unterlagen an EMS-Partner in Polen erfolgt ausschließlich nach schriftlicher Freigabe und direktem NDA. Gleichzeitig bleiben Fertigungsdaten der EMS-Betriebe strikt geschützt.",
                 sec_dl_title: "Technische und Organisatorische Maßnahmen (TOM)",
                 sec_dl_desc: "Dokumentierte Sicherheitsstandards als Anlage zu Ihrem NDA (Stand: Dezember 2026, 2 Seiten).",
+                tom_de_btn: "TOM-Dokument (DE)",
+                tom_pl_btn: "TOM-Dokument (PL)",
                 cnt_title: "Projektgespräch vereinbaren",
                 cnt_desc: "Planen Sie ein Testsystem-Projekt, eine Elektronik-Industrialisierung oder eine technische Lieferantenbewertung in Polen und der DACH-Region? Ich freue mich auf den fachlichen Austausch.",
                 cnt_btn: "Direkt per E-Mail anfragen",
@@ -1824,6 +1882,8 @@
                 sec_c3_desc: "Przekazywanie dokumentacji zapytań (RFQ) do zakładów EMS następuje wyłącznie po pisemnej zgodzie zleceniodawcy i podpisaniu bezpośredniego NDA. Równocześnie dane technologiczne i cenniki EMS są ściśle chronione.",
                 sec_dl_title: "Środki Techniczne i Organizacyjne (TOM)",
                 sec_dl_desc: "Udokumentowane standardy bezpieczeństwa jako załącznik do umowy NDA (stan: grudzień 2026, 2 strony).",
+                tom_de_btn: "Dokument TOM (DE)",
+                tom_pl_btn: "Dokument TOM (PL)",
                 cnt_title: "Umów rozmowę projektową",
                 cnt_desc: "Planują Państwo projekt systemu testowego, industrializację elektroniki lub techniczną ocenę dostawcy w Polsce bądź w regionie DACH? Zapraszam do merytorycznej rozmowy.",
                 cnt_btn: "Wyślij zapytanie e-mail",
