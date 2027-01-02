@@ -629,6 +629,40 @@
 
         .hero-body {
             padding-top: 44px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .hero-portrait-card {
+            margin: 0;
+            padding: 8px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            box-shadow: 0 12px 28px -14px rgba(17, 24, 39, 0.24);
+        }
+
+        .hero-portrait-frame {
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #18181b;
+        }
+
+        .hero-portrait-frame picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            display: block;
         }
 
         .hero-tag {
@@ -845,51 +879,6 @@
         }
 
         /* Profile / Facts */
-        .profil-layout {
-            display: grid;
-            grid-template-columns: 272px 1fr;
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .profil-portrait-card {
-            margin: 0;
-            padding: 8px;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-primary);
-            border: 1px solid var(--border);
-            border-radius: var(--card-radius);
-            box-shadow: 0 10px 26px -14px rgba(17, 24, 39, 0.22);
-        }
-
-        .profil-portrait-frame {
-            flex: 1;
-            min-height: 320px;
-            aspect-ratio: 4 / 5;
-            overflow: hidden;
-            border-radius: 4px;
-            background: #18181b;
-        }
-
-        .profil-portrait-frame picture {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .profil-portrait-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: 50% 18%;
-            display: block;
-        }
-
-        .profil-layout .facts-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
         .facts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1251,6 +1240,18 @@
             }
         }
 
+        @media (max-width: 900px) {
+            .hero-body {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .hero-portrait-card {
+                max-width: 248px;
+                width: 100%;
+                margin: 0 auto;
+            }
+        }
+
         @media (max-width: 768px) {
             section {
                 padding: 50px 0;
@@ -1262,21 +1263,6 @@
             .facts-grid,
             .steps {
                 gap: 16px;
-            }
-            .profil-layout {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-            .profil-portrait-card {
-                max-width: 248px;
-                width: 100%;
-                margin: 0 auto;
-            }
-            .profil-portrait-frame {
-                min-height: 0;
-            }
-            .profil-layout .facts-grid {
-                grid-template-columns: 1fr;
             }
             .card {
                 padding: 24px 20px;
@@ -1400,6 +1386,7 @@
             }
             .hero-body {
                 padding-top: 26px;
+                gap: 24px;
             }
             .hero-tag {
                 font-size: 0.70rem;
@@ -1565,13 +1552,23 @@
             </div>
         </div>
         <div class="container hero-body">
-            <span class="hero-tag" data-i18n="hero_tag">Ingenieurbüro für System-, Test- &amp; Industrialisierungs-Engineering</span>
-            <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH&#8288;–&#8288;Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
-            <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.</p>
-            <div class="cta-group">
-                <a href="#kontakt" class="btn btn-primary"><span data-i18n="hero_cta1">Projektanfrage stellen</span><svg class="svg-ico svg-ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-                <a href="#leistungen" class="btn btn-outline" data-i18n="hero_cta2">Leistungsspektrum ansehen</a>
+            <div class="hero-content">
+                <span class="hero-tag" data-i18n="hero_tag">Ingenieurbüro für System-, Test- &amp; Industrialisierungs-Engineering</span>
+                <h1 data-i18n="hero_title">Ingenieurexpertise für den Technologietransfer DACH&#8288;–&#8288;Polen: Von der Elektronikentwicklung bis zur Serienindustrialisierung.</h1>
+                <p data-i18n="hero_desc">Unabhängige Ingenieurberatung aus der Region Stuttgart mit über 20 Jahren Erfahrung in der Serienentwicklung und Prüftechnik. Ich begleite Industrieunternehmen im gesamten DACH-Raum (Deutschland, Österreich, Schweiz) sowie in Polen – von der Elektronik- und Systementwicklung über Testkonzepte bis hin zur erfolgreichen Industrialisierung und Lieferantenqualifizierung.</p>
+                <div class="cta-group">
+                    <a href="#kontakt" class="btn btn-primary"><span data-i18n="hero_cta1">Projektanfrage stellen</span><svg class="svg-ico svg-ico-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                    <a href="#leistungen" class="btn btn-outline" data-i18n="hero_cta2">Leistungsspektrum ansehen</a>
+                </div>
             </div>
+            <figure class="hero-portrait-card">
+                <div class="hero-portrait-frame">
+                    <picture>
+                        <source srcset="assets/jacek-wiszniewski-profil.webp" type="image/webp">
+                        <img src="assets/jacek-wiszniewski-profil.jpg" alt="Jacek Wiszniewski" width="800" height="1000" fetchpriority="high" decoding="async">
+                    </picture>
+                </div>
+            </figure>
         </div>
     </section>
 
@@ -1632,33 +1629,22 @@
                 </h2>
             </div>
 
-            <div class="profil-layout">
-                <figure class="profil-portrait-card">
-                    <div class="profil-portrait-frame">
-                        <picture>
-                            <source srcset="assets/jacek-wiszniewski-profil.webp" type="image/webp">
-                            <img src="assets/jacek-wiszniewski-profil.jpg" alt="Jacek Wiszniewski" width="800" height="1000" loading="lazy" decoding="async">
-                        </picture>
-                    </div>
-                </figure>
-
-                <div class="facts-grid">
-                    <div class="fact-box">
-                        <strong data-i18n="f1_title">Über 20 Jahre R&amp;D-Erfahrung</strong>
-                        <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
-                    </div>
-                    <div class="fact-box">
-                        <strong data-i18n="f2_title">Zweisprachig auf Ingenieurniveau</strong>
-                        <span data-i18n="f2_desc">Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
-                    </div>
-                    <div class="fact-box">
-                        <strong data-i18n="f3_title">Praxiserprobte Transfer-Erfahrung</strong>
-                        <span data-i18n="f3_desc">Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.</span>
-                    </div>
-                    <div class="fact-box">
-                        <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
-                        <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
-                    </div>
+            <div class="facts-grid">
+                <div class="fact-box">
+                    <strong data-i18n="f1_title">Über 20 Jahre R&amp;D-Erfahrung</strong>
+                    <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
+                </div>
+                <div class="fact-box">
+                    <strong data-i18n="f2_title">Zweisprachig auf Ingenieurniveau</strong>
+                    <span data-i18n="f2_desc">Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
+                </div>
+                <div class="fact-box">
+                    <strong data-i18n="f3_title">Praxiserprobte Transfer-Erfahrung</strong>
+                    <span data-i18n="f3_desc">Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.</span>
+                </div>
+                <div class="fact-box">
+                    <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
+                    <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
                 </div>
             </div>
 
