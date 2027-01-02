@@ -845,6 +845,51 @@
         }
 
         /* Profile / Facts */
+        .profil-layout {
+            display: grid;
+            grid-template-columns: 272px 1fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+
+        .profil-portrait-card {
+            margin: 0;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--card-radius);
+            box-shadow: 0 10px 26px -14px rgba(17, 24, 39, 0.22);
+        }
+
+        .profil-portrait-frame {
+            flex: 1;
+            min-height: 320px;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #18181b;
+        }
+
+        .profil-portrait-frame picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .profil-portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 18%;
+            display: block;
+        }
+
+        .profil-layout .facts-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
         .facts-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -1218,6 +1263,21 @@
             .steps {
                 gap: 16px;
             }
+            .profil-layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .profil-portrait-card {
+                max-width: 248px;
+                width: 100%;
+                margin: 0 auto;
+            }
+            .profil-portrait-frame {
+                min-height: 0;
+            }
+            .profil-layout .facts-grid {
+                grid-template-columns: 1fr;
+            }
             .card {
                 padding: 24px 20px;
             }
@@ -1572,22 +1632,33 @@
                 </h2>
             </div>
 
-            <div class="facts-grid">
-                <div class="fact-box">
-                    <strong data-i18n="f1_title">Über 20 Jahre R&amp;D-Erfahrung</strong>
-                    <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
-                </div>
-                <div class="fact-box">
-                    <strong data-i18n="f2_title">Zweisprachig auf Ingenieurniveau</strong>
-                    <span data-i18n="f2_desc">Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
-                </div>
-                <div class="fact-box">
-                    <strong data-i18n="f3_title">Praxiserprobte Transfer-Erfahrung</strong>
-                    <span data-i18n="f3_desc">Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.</span>
-                </div>
-                <div class="fact-box">
-                    <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
-                    <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
+            <div class="profil-layout">
+                <figure class="profil-portrait-card">
+                    <div class="profil-portrait-frame">
+                        <picture>
+                            <source srcset="assets/jacek-wiszniewski-profil.webp" type="image/webp">
+                            <img src="assets/jacek-wiszniewski-profil.jpg" alt="Jacek Wiszniewski" width="800" height="1000" loading="lazy" decoding="async">
+                        </picture>
+                    </div>
+                </figure>
+
+                <div class="facts-grid">
+                    <div class="fact-box">
+                        <strong data-i18n="f1_title">Über 20 Jahre R&amp;D-Erfahrung</strong>
+                        <span data-i18n="f1_desc">Langjährige Entwicklungspraxis in der Großserien-Elektronik und Elektrowerkzeugbranche im Raum Stuttgart.</span>
+                    </div>
+                    <div class="fact-box">
+                        <strong data-i18n="f2_title">Zweisprachig auf Ingenieurniveau</strong>
+                        <span data-i18n="f2_desc">Polnisch als Muttersprache und verhandlungssicheres technisches Deutsch (C2) verhindern Reibungsverluste.</span>
+                    </div>
+                    <div class="fact-box">
+                        <strong data-i18n="f3_title">Praxiserprobte Transfer-Erfahrung</strong>
+                        <span data-i18n="f3_desc">Nachgewiesene Projekterfahrung in der Industrialisierung von Elektronik- und Antriebsfertigungen zwischen Deutschland und Polen.</span>
+                    </div>
+                    <div class="fact-box">
+                        <strong data-i18n="f4_title">100 % Ingenieur-Unabhängigkeit</strong>
+                        <span data-i18n="f4_desc">Reine freiberufliche Ingenieurberatung (§&nbsp;18 EStG) – objektiv, neutral und ausschließlich den technischen Zielen verpflichtet.</span>
+                    </div>
                 </div>
             </div>
 
